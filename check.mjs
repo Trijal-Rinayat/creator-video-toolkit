@@ -11,7 +11,7 @@ if (!source) throw Error('Keep the original index.html alongside check.mjs.');
 const {default: engine} = await import('data:text/javascript;base64,' + Buffer.from(source+'\nexport default Kit;').toString('base64'));
 export const kit = engine;
 
-const help = 'Creator Video Toolkit 1.1.0\n\n'
+const help = 'Creator Video Toolkit 1.2.0\n\n'
   + 'node check.mjs [--video clip.mp4] [--subs captions.srt] [options]\n\n'
   + '  --profile short|wide|any   Start with a preset (default any)\n'
   + '  --min SECONDS              Minimum duration, 0 disables\n'
@@ -24,11 +24,7 @@ const help = 'Creator Video Toolkit 1.1.0\n\n'
   + '  --help                     Show this guide\n\n'
   + 'Video needs ffprobe. Optional audio measurement needs ffmpeg.\n'
   + 'Exit codes: 0 clean, 1 review, 2 input or processing error.';
-const presets={
-  short:{aspect:'9:16',ratio:9/16,min:60,mb:6},
-  wide:{aspect:'16:9',ratio:16/9,min:480,mb:50},
-  any:{aspect:'Any',ratio:null,min:0,mb:0}
-};
+const presets=kit.profiles;
 function argumentsFor(argv){
   const options=Object.create(null);
   for(let i=0;i<argv.length;i++){
@@ -56,12 +52,28 @@ function run(bin, args, maxBuffer=1024*1024) {
   if(child.error || child.status!==0)throw Error(bin+' could not read this input within the processing limits.');
   return child.stdout;
 }
+// A MediaRecorder WebM can omit its duration. Read only timing fields.
+// Bound the output and report only the measured range of the video packets.
+function packetSpan(file,stream,flags){
+  const points=run('ffprobe',[...flags,'-select_streams',String(stream.index),'-show_packets',
+    '-show_entries','packet=pts_time,duration_time','-of','csv=p=0',file],16*1024*1024);
+  let start=Infinity,end=-Infinity;
+  for(const line of points.toString().split('\n')){
+    const [stamp,duration]=line.split(',');
+    if(!stamp||!Number.isFinite(Number(stamp)))continue;
+    const t=Number(stamp),d=Number(duration);
+    start=Math.min(start,t);end=Math.max(end,t+(Number.isFinite(d)&&d>0?d:0));
+  }
+  return end-start;
+}
+
 async function checkVideo(path, options, result) {
   const props=await stat(path);
   if(!props.isFile()) throw Error('Choose a regular video file.');
   const key=options['--profile'] || 'any';
   if(!Object.hasOwn(presets,key))throw Error('Profile must be short, wide or any.');
-  const target={...presets[key]};
+  const {aspect,ratio,min,mb}=presets[key];
+  const target={aspect,ratio,min,mb};
   for(const k of ['mb','min']){
     if(options['--'+k])target[k]=Number(options['--'+k]);
     if(!Number.isFinite(target[k])||target[k]<0)throw Error('Targets must be nonnegative numbers.');
@@ -72,18 +84,21 @@ async function checkVideo(path, options, result) {
   const v=data.streams.find(s=>s.codec_type==='video'&&!s.disposition?.attached_pic);
   const a=data.streams.find(s=>s.codec_type==='audio');
   if(!v)throw Error('No video stream found.');
-  const seconds=Number(data.format.duration??v.duration);
+  const duration=Number(data.format.duration),scanPackets=!(Number(v.duration)>0)&&!(duration>0);
+  const track=scanPackets?packetSpan(file,v,flags):Number(v.duration);
+  const containerSeconds=Number.isFinite(duration)&&duration>0?duration:track;
+  const seconds=kit.pictureSeconds(containerSeconds,track);
   if(!Number.isFinite(seconds)||seconds<=0)throw Error('Missing a positive duration.');
   const rotation=Number(v.side_data_list?.find(d=>d.rotation!=null)?.rotation??v.tags?.rotate??0);
   const [w,h]=Math.abs(rotation)%180===90?[v.height,v.width]:[v.width,v.height];
-  const meta={w,h,seconds,bytes:props.size,videoCodec:v.codec_name,audioCodec:a?.codec_name??null};
+  const meta={w,h,seconds,containerSeconds,timing:scanPackets?'packets':track>0?'picture':'container',bytes:props.size,videoCodec:v.codec_name,audioCodec:a?.codec_name??null};
   result.media=meta;
   result.target=target;
   result.checks=kit.report(meta,target);
   result.review+=result.checks.filter(t=>!t.pass).length;
   if(options['--audio']) {
     if(!a) { result.audio={status:'missing'};result.review++;return; }
-    if(seconds>720) throw Error('Audio scan is limited to 12 minutes. Retry without --audio.');
+    if(containerSeconds>720) throw Error('Audio scan is limited to 12 minutes. Retry without --audio.');
     const n=a.channels===1?1:2;
     const samples=run('ffmpeg',['-nostdin',...flags,'-i',file,'-map','0:a:0','-ac',String(n),'-ar','24000','-t','720','-f','f32le','-'],145*1024*1024);
     const data=new Float32Array(samples.buffer,samples.byteOffset,samples.length/4);
@@ -122,7 +137,7 @@ async function checkCaptions(path, options, result){
 async function main(argv) {
   if(argv.includes('--help')){console.log(help);return;}
   const opts=argumentsFor(argv);
-  const result={version:'1.1.0',review:0};
+  const result={version:'1.2.0',review:0};
   if(opts['--video'])await checkVideo(opts['--video'],opts,result);
   if(opts['--subs'])await checkCaptions(opts['--subs'],opts,result);
   console.log(JSON.stringify(result,null,2));

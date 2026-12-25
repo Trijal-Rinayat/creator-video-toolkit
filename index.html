@@ -280,6 +280,89 @@ footer .plain{font-size:.89rem;min-height:44px}
  #shareOpen{min-width:34px;padding:6px}
  footer .plain{font-size:.79rem}
 }
+/* Multiple local files and capability checks */
+nav{gap:clamp(14px,2.1vw,28px);margin-right:0}
+#nextSteps{border-left:3px solid var(--warn);padding-left:12px;margin-top:16px}
+#nextSteps p{margin:6px 0;color:#e8d4bc}
+.batchTop{display:flex;align-items:center;gap:32px;background:linear-gradient(112deg,#211e30,#181921 75%);padding:28px 36px}
+.batchTop.over{outline:2px dashed var(--purple);outline-offset:-4px}
+.batchLead{max-width:570px}
+.batchLead h2{font-size:1.35rem}
+.batchLead p{margin-top:5px;max-width:58ch}
+.batchLead .actions{margin-top:14px;gap:22px}
+.batchVisual{width:28%;max-width:240px;position:relative;isolation:isolate;flex:none;margin:12px 7px}
+.batchVisual img,.batchVisual:before,.batchVisual:after{display:block;width:100%;aspect-ratio:16/9;border:1px solid #7c699e;border-radius:11px}
+.batchVisual:before,.batchVisual:after{position:absolute;content:"";inset:0;z-index:-1;background:#3b3354;transform:rotate(-8deg)}
+.batchVisual:after{transform:rotate(5deg);background:#2c2742;z-index:-2}
+.batchVisual i{position:absolute;bottom:10%;left:7%;border:1px solid #ede6ff96;background:#120d2799;width:86%;height:4px;border-radius:6px}
+.batchVisual i:after{content:"";display:block;width:45%;height:100%;background:white}
+.batchTools{margin:28px 0 17px;flex-wrap:wrap;gap:12px}
+.batchTools .note{margin-top:4px}
+.batchTools .actions{margin:0;gap:13px}
+#batchPrivacy{margin-top:16px}
+#batchList{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.batchItem{min-width:0;display:flex;flex-direction:column;gap:14px}
+.batchItem .bar{flex-wrap:wrap}
+.batchItem .bar:first-child{flex-wrap:nowrap}
+.batchItem strong{font-weight:630;overflow-wrap:anywhere}
+.batchItem h3{font-size:1rem;margin:0;min-width:0;overflow-wrap:anywhere}
+.batchItem .meta{font-size:.86rem;color:#b8b8c9;overflow-wrap:anywhere;margin-top:3px}
+.batchItem details{margin:0;padding:0;border:0}
+.batchItem details[open]{padding-bottom:8px}
+.batchItem summary{font-weight:550;font-size:.89rem;color:var(--purple)}
+.batchItem .field{margin-top:10px;font-size:.9rem}
+.batchItem .batchBottom{margin-top:auto;border-top:1px solid #333340;padding-top:16px}
+.batchItem .note{margin:0}
+.batchItem .line{display:flex;gap:9px;justify-content:space-between;align-items:baseline;font-size:.91rem;padding:6px 0}
+.batchItem .line span+span{text-align:right}
+.batchItem .notes{display:grid;gap:6px}
+.batchItem .notes p{font-size:.87rem;color:#e8d4bc}
+.batchItem select{width:auto;max-width:100%;padding-right:10px;appearance:auto}
+.batchBottom strong{font-size:.91rem}
+.batchItem .field input{max-width:110px}
+#devicePanel{border-block:1px solid var(--line);padding-bottom:15px;margin:21px 0 14px}
+#devicePanel h3{margin-top:16px}
+#devicePanel button{margin-top:13px}
+#deviceResults .bar{font-size:.91rem;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+#deviceResults .bar span:last-child{text-align:right}
+#deviceStatus{font-size:.88rem;overflow-wrap:anywhere}
+.cue span:not(.stamp){unicode-bidi:plaintext}
+#source{unicode-bidi:plaintext}
+@media(max-width:1120px) and (min-width:851px){
+ .top{gap:12px}.top .brand{font-size:1.05rem}nav{gap:14px}nav a{font-size:.91rem;gap:6px}
+ .headerActions #shareOpen span{display:none}
+}
+@media(max-width:960px) and (min-width:851px){nav .i{display:none}.headerActions .quiet{padding-inline:8px}}
+@media(max-width:850px){
+ .batchTop{gap:22px;padding:22px}
+ .batchVisual{width:31%}
+}
+@media(max-width:620px){
+ .batchTop{display:block;padding:18px}
+ .batchLead h2{font-size:1.16rem}
+ .batchVisual{margin:14px auto 23px;width:58%;max-width:190px}
+ .batchLead .actions{gap:16px}
+ .batchLead .actions button{font-size:.9rem}
+ .batchLead .actions .primary{padding-inline:11px}
+ .batchTools .actions{gap:14px}
+ .batchItem{padding:16px;gap:12px}
+ .batchItem .line,.batchItem .field{font-size:.88rem}
+ .batchItem .small,.shiftButtons button,#devicePanel button{min-height:42px}
+ nav{gap:4px}
+}
+@media(max-width:479px){nav .i{display:none}nav a{font-size:.88rem;padding-inline:1px}.fullName{display:none}}
+@media(max-width:360px){
+ .batchLead .actions{gap:9px;justify-content:space-between}
+ .batchLead .actions button{gap:5px;font-size:.85rem}
+ .batchLead .actions button .i{display:none}
+ .batchItem .field input{max-width:91px}
+ .batchItem .field .unit{width:92px}
+ nav a{font-size:.83rem}
+}
+
+#outputNotes p{color:var(--warn);font-size:.92rem;margin:9px 0 0}
+#batchList{align-items:start}
+.batchItem .notes:empty{display:none}
 
 </style>
 </head>
@@ -310,15 +393,17 @@ footer .plain{font-size:.89rem;min-height:44px}
 <symbol id="i-chev" viewBox="0 0 24 24"><path d='m6 9 6 6 6-6'/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx='18' cy='5' r='3'/><circle cx='5' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='m8 11 7-4M8 13l7 4'/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d='M7 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 4zM7 9h10m-10 4h6'/></symbol>
+<symbol id="i-batch" viewBox="0 0 24 24"><rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/></symbol>
 </defs></svg>
 <header><div class="wrap top">
  <a class="brand" href="#check" aria-label="Creator Video Toolkit home">
  <svg width="38" height="39" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#AE98FF" d="M5 7.7a4 4 0 0 1 6-3.48l22 12.26a4 4 0 0 1 0 7.04l-22 12.3a4 4 0 0 1-6-3.5V24l7-4v7.2L25 20l-13-7.2v3.6l-7 4z"/><path d="M18 10 33 5l-3 9z" fill="#E5DCFF"/></svg>
  <span>Creator Video Toolkit</span></a>
  <nav aria-label="Tools">
-  <a href="#check" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-video"/></svg>Video check</a>
+  <a href="#check" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-video"/></svg><span>Video<span class="fullName"> check</span></span></a>
   <a href="#subtitles"><svg class="i" aria-hidden="true"><use href="#i-sub"/></svg>Subtitles</a>
   <a href="#compress"><svg class="i" aria-hidden="true"><use href="#i-compress"/></svg>Compress</a>
+  <a href="#batch"><svg class="i" aria-hidden="true"><use href="#i-batch"/></svg>Batch</a>
  </nav>
  <div class="headerActions"><button class="quiet" id="guide"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg>Guide</button><button class="quiet" id="shareOpen" aria-label="Share demo" title="Share demo"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>Share demo</span></button></div>
 </div></header>
@@ -331,6 +416,29 @@ footer .plain{font-size:.89rem;min-height:44px}
  <input type="file" id="pickSub" accept=".srt,.vtt,text/vtt,application/x-subrip,text/plain" hidden>
  <noscript>This local tool needs JavaScript. Open the downloaded file in a browser with JavaScript enabled.</noscript>
  <div id="alert" role="alert" class="error" hidden></div>
+ <section id="batch" aria-labelledby="title" hidden>
+   <input id="batchPick" type="file" accept="video/*,.mov,.m4v,.webm" multiple hidden>
+   <div class="panel batchTop" id="batchZone">
+    <div class="batchVisual" aria-hidden="true"><img id="batchPoster" alt=""><i></i></div>
+    <div class="batchLead">
+     <h2>Check a set of videos</h2>
+     <p class="note">Choose up to 12 clips. Compare duration, shape, size and available audio track details. Files stay on this device.</p>
+     <div class="actions"><button class="primary" id="batchOpen"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Choose videos</button><button id="batchDemo" class="plain violet"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Try sample</button></div>
+    </div>
+   </div>
+   <div class="bar batchTools">
+    <div><h2 id="batchCount">No videos yet</h2><p class="note" id="batchStatus" role="status">Vertical clips start with Short / Reel targets. You can change each target.</p></div>
+    <div class="actions" id="batchTools" hidden>
+     <button class="small plain muted" id="batchClear">Clear all</button>
+     <button class="small" id="batchStop" hidden>Stop</button>
+     <button class="small" id="batchSave" disabled><svg class="i" aria-hidden="true"><use href="#i-report"/></svg>Save summary</button>
+    </div>
+   </div>
+   <p id="batchWarning" class="error" role="alert" hidden></p>
+   <div id="batchList"></div>
+   <p class="note" id="batchPrivacy" hidden>Summary uses clip numbers. It excludes filenames, captions and footage. Open a clip in Video check to scan its sound.</p>
+ </section>
+
  <div id="work" class="work">
   <div class="column" id="media">
     <div id="drop">
@@ -379,6 +487,7 @@ footer .plain{font-size:.89rem;min-height:44px}
    </section>
    <section class="panel" hidden id="results">
      <div class="bar"><h2>Results</h2><span id="score" role="status"></span></div><div id="tests"></div>
+     <div id="nextSteps" hidden></div>
      <div class="actions"><button class="primary" id="saveReport"><svg class="i" aria-hidden="true"><use href="#i-report"/></svg>Save report</button><button id="goSub"><svg class="i" aria-hidden="true"><use href="#i-sub"/></svg>Check subtitles</button></div>
    </section>
   </div>
@@ -386,7 +495,7 @@ footer .plain{font-size:.89rem;min-height:44px}
    <section class="panel">
     <div class="bar"><h2><svg class="i" aria-hidden="true"><use href="#i-sub"/></svg>Caption timing</h2><button id="openSub" class="small"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Open file</button></div>
     <label for="source" class="note">Paste SRT or plain WebVTT</label>
-    <textarea id="source" rows="6" maxlength="1000001" spellcheck="false" placeholder="1&#10;00:00:00,500 --> 00:00:02,000&#10;Your first caption"></textarea>
+    <textarea id="source" rows="6" dir="auto" spellcheck="false" placeholder="1&#10;00:00:00,500 --> 00:00:02,000&#10;Your first caption"></textarea>
     <div class="bar"><button class="plain violet" id="demoSub">Use sample captions</button><button class="plain muted" id="clearSub">Clear</button></div>
     <div class="field offset"><label for="shift">Time shift</label><div class="unit"><input id="shift" type="number" min="-3600000" max="3600000" value="0" step="1"><span>ms</span></div></div>
     <div class="shiftButtons" role="group" aria-label="Adjust caption timing">
@@ -412,15 +521,15 @@ footer .plain{font-size:.89rem;min-height:44px}
     <p class="note" id="plan"></p>
     <p class="tip"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Keep this tab visible during recording. Export takes about as long as playback. File size is approximate.</span></p>
     <div class="actions"><button id="start" class="primary" disabled><svg class="i" aria-hidden="true"><use href="#i-compress"/></svg>Start compression</button><button id="stop" hidden>Cancel</button></div>
-    <progress id="progress" max="1" value="0" hidden></progress>
+    <progress aria-label="Compression progress" id="progress" max="1" value="0" hidden></progress>
     <p class="note" role="status" id="jobStatus"></p>
-    <div id="output" hidden><video id="preview" controls playsinline></video><p class="note" id="outDetail"></p><a id="download" class="button primary" download><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Save copy</a></div>
+    <div id="output" hidden><video id="preview" controls playsinline></video><p class="note" id="outDetail"></p><div id="outputNotes" role="status" hidden></div><a id="download" class="button primary" download><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Save copy</a></div>
     <details id="cli" hidden><summary>Alternative MP4 export with FFmpeg</summary><p class="note">Use a computer with FFmpeg installed. Name the source input.mp4 and run this command in its folder. It preserves orientation and never overwrites a file.</p><code id="command"></code><button id="copy" class="small"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy command</button></details>
    </section>
   </div>
  </div>
 </main>
-<footer class="wrap"><span><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Local processing</span><button class="plain muted" id="feedbackOpen"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Give feedback</button><span>v1.1.0</span></footer>
+<footer class="wrap"><span><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Local processing</span><button class="plain muted" id="feedbackOpen"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Give feedback</button><span>v1.2.0</span></footer>
 <dialog id="sharing" aria-labelledby="shareTitle">
  <div class="bar"><h2 id="shareTitle">Share the demo</h2><button class="quiet icon" data-close="sharing" aria-label="Close sharing"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
  <div class="shareArt"><div><strong>Fix a subtitle overlap</strong><span>10-second sample</span></div></div>
@@ -440,6 +549,7 @@ footer .plain{font-size:.89rem;min-height:44px}
  <div class="bar"><h2 id="helpTitle">Using the toolkit</h2><button class="quiet icon" id="close" aria-label="Close guide"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
  <div class="language" role="group" aria-label="Guide language"><button id="english" class="small" aria-pressed="true">English</button><button id="hindi" class="small" lang="hi" aria-pressed="false">हिन्दी</button></div>
  <div id="enGuide">
+ <h3>Batch</h3><p>Pick several videos together. Choose a target for each clip, then adjust the time and size limits. Open a result to inspect audio or edit captions. A check uses track metadata where available and the playback duration otherwise.</p>
  <h3>Video check</h3><p>Choose your target and adjust the values to match your own brief. The sample is a 10-second landscape WebM with one quiet passage. Try it, change the target and save a JSON report.</p>
  <p>Aspect ratios allow 1% variation. Sizes are decimal MB. Set targets for your own workflow. Audio scans use a 24 kHz analysis copy to measure sample peak and RMS, and flag at least a second below −50 dBFS in quarter-second blocks. Listen before deciding to edit.</p>
  <h3>Subtitles</h3><p>Open UTF-8 SRT or basic WebVTT. Advanced cue settings and notes need manual conversion. Adjust the offset and trim overlaps, then save a new file. Review long lines, more than two lines and reading speeds over 20 characters per second. Select a timed cue to seek in the video.</p>
@@ -448,6 +558,7 @@ footer .plain{font-size:.89rem;min-height:44px}
  <h3>Privacy</h3><p>The app works in memory. It makes no file uploads. Closing this page clears unsaved edits. A report includes technical details and timings but omits filenames and caption text.</p>
  </div>
  <div id="hiGuide" lang="hi" hidden>
+  <h3>एक साथ कई वीडियो</h3><p><b>Batch → Choose videos</b> से 12 तक वीडियो चुनें। हर वीडियो के लिए <b>Short / Reel</b> या <b>Long video</b> चुनें। <b>Edit limits</b> में समय और साइज़ बदलें। <b>Open clip</b> से आवाज़ जाँचें और <b>Save summary</b> से रिपोर्ट रखें।</p>
   <h3>वीडियो की जाँच</h3><p>पहले <b>Try sample clip</b> से उदाहरण देखें या <b>Choose video</b> से अपनी फ़ाइल चुनें। <b>Short / Reel</b> या <b>Long video</b> चुनकर समय और फ़ाइल के आकार की सीमा बदलें। किसी जाँच को छोड़ने के लिए उसकी सीमा 0 रखें।</p>
   <p><b>Audio levels</b> में दिखाए गए समय पर टैप करके धीमी आवाज़ वाला हिस्सा सुनें। कई बार कहानी में ख़ामोशी जानबूझकर रखी जाती है।</p>
   <h3>सबटाइटल का समय</h3><p><b>Subtitles</b> में SRT या VTT फ़ाइल खोलें। लिखावट जल्दी दिख रही हो तो <b>+100 ms</b> और देर से दिख रही हो तो <b>−100 ms</b> दबाएँ। 1,000 मिलीसेकंड एक सेकंड के बराबर हैं।</p>
@@ -455,7 +566,16 @@ footer .plain{font-size:.89rem;min-height:44px}
   <h3>फ़ाइल छोटी करें</h3><p><b>Compress</b> में आकार चुनें और <b>Start compression</b> दबाएँ। टैब खुला रखें। सेव करने से पहले आवाज़ और तस्वीर जाँच लें। आकार और फ़ॉर्मैट ब्राउज़र पर निर्भर हैं।</p>
   <h3>गोपनीयता</h3><p>ऐप फ़ाइलें आपके डिवाइस पर ही जाँचता है। <b>Share demo</b> से सिर्फ़ उदाहरण का लिंक जाता है। <b>Give feedback</b> से भेजी गई GitHub रिपोर्ट सार्वजनिक होती है। उसमें अपनी निजी जानकारी न डालें।</p>
  </div>
- <p class="note">Open source · MIT · Version 1.1.0</p>
+ <section id="devicePanel" aria-labelledby="deviceTitle">
+  <h3 id="deviceTitle">Browser check</h3>
+  <p class="note" id="deviceIntro">Use the sample to test picture and sound decoding. Check available export options without opening your own video.</p>
+  <button id="deviceStart" class="small"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Check this browser</button>
+  <p id="deviceStatus" class="note" role="status"></p>
+  <div id="deviceResults"></div>
+  <button id="deviceSave" class="small" hidden><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Save test results</button>
+ </section>
+
+ <p class="note">Open source · MIT · Version 1.2.0</p>
 </dialog>
 <script id="engine">
 /* Creator Video Toolkit | MIT | also exercised by toolkit.test.mjs
@@ -476,6 +596,7 @@ const Kit = (() => {
     return ((Number(m[1] || 0) * 60 + Number(m[2])) * 60 + Number(m[3])) * 1000 + Number(m[4]);
   }
   function parse(text) {
+    if (text.includes('\0')) throw Error('Choose plain UTF-8 text without null characters.');
     if (text.length > 1000000) throw Error('Choose up to 1 million characters.');
     const clean = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
     if (!clean) return [];
@@ -561,11 +682,89 @@ const Kit = (() => {
       (vtt?'':(i+1)+'\n') + format(c.start,vtt) + ' --> ' + format(c.end,vtt) + '\n' + c.text
     ).join('\n\n') + '\n';
   }
+  // A soundtrack can outlast the picture. Use the shorter reliable duration
+  // for delivery thresholds and subtitle bounds, never to truncate playback.
+  function pictureSeconds(container, video) {
+    if (!Number.isFinite(container) || container <= 0) throw Error('Missing a positive duration.');
+    return Number.isFinite(video) && video>0 ? Math.min(container,video) : container;
+  }
+  function inspectMedia(meta,info) {
+    const video=info?.tracks.find(t=>t.kind==='vide'), audio=info?.tracks.find(t=>t.kind==='soun');
+    const timed= !info?.fragmented && video?.seconds>0;
+    const seconds=pictureSeconds(meta.seconds,timed?video.seconds:null);
+    return {w:meta.w,h:meta.h,bytes:meta.bytes,seconds,containerSeconds:meta.seconds,
+      timing:timed?'picture':'container',videoCodec:video?.codec||null,
+      audio:audio?'present':video && !info.incomplete?'missing':'unknown', audioCodec:audio?.codec||null,
+      fps:video?.fps||null,fastStart:video&&!info.fragmented?info.beforeData:null};
+  }
+  const profiles = Object.freeze({
+    short:Object.freeze({name:'Short / Reel',ratio:9/16,aspect:'9:16',min:60,mb:6}),
+    wide:Object.freeze({name:'Long video',ratio:16/9,aspect:'16:9',min:480,mb:50}),
+    any:Object.freeze({name:'Custom',ratio:null,aspect:'Any',min:0,mb:0})
+  });
+  function presetFor(media) {
+    return media.h>media.w?'short':media.w>media.h?'wide':'any';
+  }
+  function advice(media,goal) {
+    const cues=[];
+    if (goal.ratio && Math.abs((media.w/media.h)/goal.ratio - 1)>.01)
+      cues.push('Check framing for '+goal.aspect+' or choose a different target.');
+    const gap=Math.round(goal.min*1000)-Math.round(media.seconds*1000);
+    if(gap>0) cues.push('Add at least '+(gap/1000)+' s of picture or revise the duration target.');
+    if(goal.mb>0 && media.bytes>goal.mb*1e6) {
+      try { cues.push('Try '+budget(media.containerSeconds||media.seconds,goal.mb,media.audio==='missing'?0:96)+' kb/s video for a '+goal.mb+' MB copy.'); }
+      catch { cues.push('Increase the size target or shorten the clip.'); }
+    }
+    if(media.audio==='missing') cues.push('No audio track. Confirm the clip should be silent.');
+    if(media.containerSeconds-media.seconds>=0.05) cues.push('Playback outlasts the video track. Check the ending.');
+    return cues;
+  }
+  // Only explicitly listed fields are allowed in downloadable batch reports.
+  function batchReport(rows) {
+    const items=rows.map((row,i)=>{
+      const id=i+1;
+      if(!row.media) return {id,status:row.error?'unreadable':'pending'};
+      const {w,h,seconds,bytes,containerSeconds,timing,audio,videoCodec,audioCodec,fps,fastStart}=row.media;
+      const media={w,h,seconds,bytes,containerSeconds,timing,audio,videoCodec,audioCodec,fps,fastStart};
+      const profile=Object.hasOwn(profiles,row.profile)?row.profile:presetFor(media);
+      const {ratio,aspect}=profiles[profile];
+      const target={aspect,ratio,min:row.min,mb:row.mb};
+      if(![target.min,target.mb].every(n=>Number.isFinite(n)&&n>=0))return {id,status:'invalid target'};
+      const checks=report(media,target),notes=advice(media,target);
+      const status=notes.length || checks.some(c=>!c.pass)?'review':checks.length?'met':'no targets';
+      return {id,status,media,profile,target,checks,notes};
+    });
+    const counts={};
+    for(const item of items)counts[item.status]=(counts[item.status]||0)+1;
+    return {version:'1.2.0',scope:'Metadata only. Audio presence does not establish sound quality.',counts,items};
+  }
+
+  function recordingNotes(bytes,goal,sourceBytes,kind,info,expectAudio){
+    const notes=[];
+    if(bytes>goal*1e6)notes.push('Over target by '+Math.ceil((bytes-goal*1e6)/1000)+' KB. Try a lower bitrate with the FFmpeg command below.');
+    if(bytes>=sourceBytes)notes.push('The new copy is no smaller than the original.');
+    if(kind==='mp4'){
+      const v=info?.tracks.find(t=>t.kind==='vide'),a=info?.tracks.find(t=>t.kind==='soun');
+      if(!v)notes.push('Cannot verify MP4 track types. Check playback on the destination device.');
+      else{
+        if(expectAudio&&!a)notes.push('Expected an audio track but none was found. Check the source and export again.');
+        if(!['avc1','avc3'].includes(v.codec) || (a&&a.codec!=='mp4a'))
+          notes.push('This MP4 uses '+[v.codec,a?.codec].filter(Boolean).join(' / ')+'. For H.264 and AAC compatibility, use the FFmpeg command below.');
+      }
+    }
+    return notes;
+  }
+
   function report(v, target) {
     const tests = [];
     if (target.ratio) tests.push({name:'Aspect ratio', pass:Math.abs((v.w / v.h) / target.ratio - 1) <= .01, goal:target.aspect, actual:v.w + ' × ' + v.h});
     if (target.min > 0) tests.push({name:'Duration', pass:Math.round(v.seconds*1000) >= Math.round(target.min*1000), goal:'≥ ' + target.min + ' s',actual:+v.seconds.toFixed(3) + ' s'});
-    if (target.mb > 0) tests.push({name:'File size', pass:v.bytes <= target.mb*1e6,goal:'≤ ' + target.mb + ' MB', actual:+(v.bytes/1e6).toFixed(3) + ' MB'});
+    if (target.mb > 0) {
+      const pass=v.bytes <= target.mb*1e6;
+      const shown=+(v.bytes/1e6).toFixed(3);
+      const actual=!pass && shown<=target.mb ? v.bytes+' bytes' : shown+' MB';
+      tests.push({name:'File size',pass,goal:'≤ '+target.mb+' MB',actual});
+    }
     return tests;
   }
   // Scan all channels. The quiet threshold applies to the loudest channel per block.
@@ -642,12 +841,45 @@ const Kit = (() => {
         }
         const tracks = [];
         const root = children(header,size);
+        const movie = root.find(c=>c.name==='mvhd');
+        let movieRate=0;
+        if(movie && movie.from<movie.to) {
+          const version=m.getUint8(movie.from);
+          const at=movie.from+(version===1?20:12);
+          if(version<=1 && at+4<=movie.to)movieRate=m.getUint32(at);
+        }
         for (const trak of root.filter(c=>c.name==='trak').slice(0,32)) {
           const mdia = get(trak,'mdia'), handler = get(mdia,'hdlr');
           const table = get(get(mdia,'minf'),'stbl'), stsd = get(table,'stsd');
           if (!handler || handler.to-handler.from < 12) continue;
           const track = {kind:str(m,handler.from+8)};
           if (stsd && stsd.to-stsd.from>=16) track.codec = str(m,stsd.from+12);
+          // Track duration is measured in movie ticks and includes edits.
+          // Ignore empty lead-in edits if the full edit list is trustworthy.
+          const tkhd=get(trak,'tkhd');
+          if (movieRate && tkhd && tkhd.from<tkhd.to) {
+            const ver=m.getUint8(tkhd.from);
+            const p=tkhd.from+(ver===1?28:20);
+            if (ver<=1 && p+(ver===1?8:4)<=tkhd.to) {
+              const ticks=ver===1?Number(m.getBigUint64(p)):m.getUint32(p);
+              if(Number.isSafeInteger(ticks) && ticks>0 && ticks!==0xffffffff)track.seconds=ticks/movieRate;
+            }
+            const elst=get(get(trak,'edts'),'elst');
+            if(elst && elst.to-elst.from>=8){
+              const version=m.getUint8(elst.from),step=version===1?20:12;
+              const rows=m.getUint32(elst.from+4);
+              if (version<=1 && rows>0 && rows<=5000 && elst.from+8+step*rows<=elst.to) {
+                let sum=0;
+                for(let r=0;r<rows;r++){
+                  const at=elst.from+8+r*step;
+                  const time=version===1?Number(m.getBigInt64(at+8)):m.getInt32(at+4);
+                  if (time>=0)sum+=version===1?Number(m.getBigUint64(at)):m.getUint32(at);
+                }
+                if(sum>0 && Number.isSafeInteger(sum))track.seconds=Math.min(track.seconds||Infinity,sum/movieRate);
+              }
+            }
+          }
+
           const mdhd = get(mdia,'mdhd'), stts = get(table,'stts');
           if (track.kind==='vide' && mdhd && stts && stts.to-stts.from>=8 && mdhd.from<mdhd.to) {
             const p = mdhd.from + (m.getUint8(mdhd.from)===1?20:12);
@@ -662,13 +894,13 @@ const Kit = (() => {
           }
           tracks.push(track);
         }
-        return {beforeData,tracks,fragmented:root.some(c=>c.name==='mvex')};
+        return {beforeData,tracks,incomplete:tracks.length!==root.filter(c=>c.name==='trak').length,fragmented:root.some(c=>c.name==='mvex')};
       }
       position += size;
     }
     return null;
   }
-  return { format, millis, parse, fitShift, retime, serialize, report, audio, budget, dims, mp4 };
+  return { recordingNotes,profiles,presetFor,pictureSeconds,inspectMedia,batchReport,advice,format, millis, parse, fitShift, retime, serialize, report, audio, budget, dims, mp4 };
 })();
 
 </script>
@@ -678,7 +910,7 @@ const Kit = (() => {
 // is made by this module. A user must explicitly open a GitHub draft.
 const PublicLinks = (() => {
   const demo = 'https://trijal-rinayat.github.io/creator-video-toolkit/?demo=1';
-  const tools = new Map([['check','Video check'],['subtitles','Subtitles'],['compress','Compress']]);
+  const tools = new Map([['check','Video check'],['subtitles','Subtitles'],['compress','Compress'],['batch','Batch check']]);
   function issue(kind, mode) {
     const area = tools.get(mode) || 'Toolkit';
     const bug = kind === 'bug';
@@ -687,7 +919,7 @@ const PublicLinks = (() => {
       ? '### Steps to reproduce\n1. \n2. \n\n### Expected result\n\n### Actual result\n\n### Browser and device type\n'
       : '### What are you trying to do?\n\n### What would help?\n\n### How would you know it works?\n';
     const body = '<!-- Public issue. Please omit private footage, captions, email and contact details. -->\n' +
-      'Creator Video Toolkit v1.1.0 · ' + area + '\n\n' + prompt;
+      'Creator Video Toolkit v1.2.0 · ' + area + '\n\n' + prompt;
     return 'https://github.com/Trijal-Rinayat/creator-video-toolkit/issues/new?' + new URLSearchParams({title,body}).toString();
   }
   return Object.freeze({demo,issue});
@@ -708,11 +940,8 @@ const make = (tag, label, cls = '') => {
 };
 const v = $('player'), preview = $('preview');
 const sharedDemo = new URLSearchParams(location.search).get('demo')==='1';
-const profiles = {
-  short:{name:'Short / Reel', ratio:9/16, aspect:'9:16', min:60, mb:6},
-  wide: {name:'Long video', ratio:16/9, aspect:'16:9', min:480, mb:50},
-  any:  {name:'Custom', ratio:null, aspect:'Any', min:0, mb:0}
-};
+const profiles = Kit.profiles;
+const sampleFile=()=>new File([Uint8Array.from(atob($('clip').textContent.trim()), x=>x.charCodeAt(0))],'Last light.webm',{type:'video/webm'});
 const sampleText = '1\n00:00:00,300 --> 00:00:03,000\nThe last lookout closed at dusk.\n\n2\n00:00:02,550 --> 00:00:04,000\nOne light stayed on.\n\n3\n00:00:05,500 --> 00:00:08,100\nEven the wind went quiet.\n\n4\n00:00:08,150 --> 00:00:09,950\nThen it came back.';
 let mode = 'check', profile = 'short', file = null, version = 0;
 let meta = null, info = null, sourceURL = '', outputURL = '', sound = null, scanning = false;
@@ -728,13 +957,15 @@ function save(data, name, type) {
 }
 function view() {
   const name = location.hash.slice(1) || (sharedDemo?'subtitles':'check');
-  mode = ['check','subtitles','compress'].includes(name) ? name : 'check';
+  mode = ['check','subtitles','compress','batch'].includes(name) ? name : 'check';
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+mode) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
   for(const id of ['check','subtitles','compress']) display(id,id===mode);
   $('work').dataset.view = mode;
-  text('title',{check:'Check your video', subtitles:'Repair subtitles', compress:'Compress video'}[mode]);
+  display('work',mode!=='batch');display('batch',mode==='batch');
+  if(mode==='batch'){v.pause();preview.pause();}
+  text('title',{check:'Check your video', subtitles:'Repair subtitles', compress:'Compress video',batch:'Batch check'}[mode]);
   display('loaded', !!file);
   display('drop', !file && mode!=='subtitles');
   display('noMedia', !file && mode==='subtitles');
@@ -749,6 +980,11 @@ for (const id of ['english','hindi']) on(id,()=>{
   const hindi=id==='hindi';
   display('enGuide',!hindi);display('hiGuide',hindi);
   text('helpTitle',hindi?'ऐप कैसे इस्तेमाल करें':'Using the toolkit');
+  text('deviceTitle',hindi?'ब्राउज़र की जाँच':'Browser check');
+  text('deviceIntro',hindi?'नमूने से वीडियो और आवाज़ की जाँच करें। अपनी फ़ाइल चुनने की ज़रूरत नहीं है।':'Use the sample to test picture and sound decoding. Check available export options without opening your own video.');
+  text('deviceStart',hindi?'ब्राउज़र जाँचें':'Check this browser');
+  text('deviceSave',hindi?'रिपोर्ट सेव करें':'Save test results');
+  $('helpTitle').lang=hindi?'hi':'en';
   $('english').setAttribute('aria-pressed',String(!hindi));
   $('hindi').setAttribute('aria-pressed',String(hindi));
 });
@@ -790,13 +1026,14 @@ $('pick').onchange = e => {
 for (const type of ['dragover','dragleave','drop']) {
   $('drop').addEventListener(type, e=>{
     e.preventDefault(); $('drop').classList.toggle('over',type==='dragover');
-    if(type==='drop' && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+    if(type==='drop' && e.dataTransfer.files.length>1) {
+      location.hash='batch';queueVideos(e.dataTransfer.files);
+    }else if(type==='drop' && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
   });
 }
 document.querySelector('.art').onclick=()=>$('demo').click();
 on('demo',()=>{
-  const bytes = Uint8Array.from(atob($('clip').textContent.trim()), x=>x.charCodeAt(0));
-  loadFile(new File([bytes],'Last light.webm',{type:'video/webm'}),true);
+  loadFile(sampleFile(),true);
 });
 function unload() {
   if(job) return;
@@ -813,6 +1050,7 @@ function unload() {
   display('scan',true);text('stats','');text('more','');text('scanMsg','');
   display('more',false);display('sampleNote',false);display('analysis',false);
   clearOutput();message();view();
+  $('saveReport').disabled=true;
 }
 on('remove',unload);
 function loadFile(f, demo=false) {
@@ -821,6 +1059,8 @@ function loadFile(f, demo=false) {
   unload();
   file=f;
   const token=version;
+  let reading=false;
+  const deadline=setTimeout(()=>{if(token===version && !meta)fail();},24000);
   text('filename',f.name);
   text('stats','Reading media…');
   sourceURL=URL.createObjectURL(f);
@@ -832,6 +1072,7 @@ function loadFile(f, demo=false) {
   }
   view();
   function fail() {
+    clearTimeout(deadline);
     if(token!==version) return;
     unload();message('This file could not be read as video. Try a playable MP4 or WebM with a known duration.');
   }
@@ -849,29 +1090,32 @@ function loadFile(f, demo=false) {
     } else ready();
   };
   async function ready() {
-    if(token!==version||meta) return;
-    meta={w:v.videoWidth,h:v.videoHeight,seconds:v.duration,bytes:f.size};
-    text('stats', meta.w+' × '+meta.h+'  ·  '+duration(meta.seconds)+'  ·  '+size(f.size));
-    $('goal').value=demo?'0.30':String(Math.min(500,Math.max(Math.ceil(196*meta.seconds/76)/100,.05,Math.min(Number($('max').value)||50,Math.round(f.size*.75/10000)/100))));
+    if(token!==version||meta||reading) return;
+    reading=true;
+    const raw={w:v.videoWidth,h:v.videoHeight,seconds:v.duration,bytes:f.size};
+    const boxes=await Kit.mp4(f).catch(()=>null);
+    if(token!==version) return;
+    clearTimeout(deadline);
+    info=boxes;
+    meta=Kit.inspectMedia(raw,boxes);
+    text('stats',meta.w+' × '+meta.h+'  ·  '+duration(meta.seconds)+'  ·  '+size(f.size));
+    const fields=mediaDetails(meta);
+    text('more',fields);display('more',!!fields);
+    const seconds=meta.containerSeconds;
+    $('goal').value=demo?'0.30':String(Math.min(500,Math.max(Math.ceil(196*seconds/76)/100,.05,Math.min(Number($('max').value)||50,Math.round(f.size*.75/10000)/100))));
     $('edge').value=demo?'540':'960';
-    view();results();
-    if(!/\.webm$/i.test(f.name)) {
-      try {
-        const boxes=await Kit.mp4(f);
-        if(token!==version) return;
-        info=boxes;
-        if(info) {
-          const visual=info.tracks.find(t=>t.kind==='vide'), track=info.tracks.find(t=>t.kind==='soun');
-          const fields=[visual?.codec,visual?.fps && (visual.fps+' fps avg'),track?.codec || (track?'Audio track':'No audio track'),info.fragmented?'Fragmented MP4':(info.beforeData?'Fast start':'Metadata after media')];
-          text('more',fields.filter(Boolean).join('  ·  '));
-          display('more',true);
-        }
-      }catch { /* Unsupported container metadata is optional. */ }
-    }
-    if(token===version) { plan(); scan(); }
+    view();results();scan();
   }
   v.src=sourceURL;
   v.load();
+}
+function mediaDetails(m) {
+  const audio=m.audio==='missing'?'No audio track':m.audio==='decoded'?'Audio decoded':m.audio==='present'?(m.audioCodec||'Audio track'):'Audio track unknown';
+  return [m.videoCodec,m.fps && (m.fps+' fps avg'),audio,
+    m.fastStart===true?'Fast start':m.fastStart===false?'Metadata after media':null,
+    m.timing==='picture'?'Picture duration':'Playback duration',
+    m.containerSeconds-m.seconds>=.05?'Playback '+duration(m.containerSeconds):null
+  ].filter(Boolean).join(' · ');
 }
 function target() {
   return {...profiles[profile], min:Number($('min').value), mb:Number($('max').value)};
@@ -888,13 +1132,16 @@ for (const id of ['min','max']) $(id).oninput=results;
 function results() {
   if(!meta) return;
   const list=$('tests');
-  list.replaceChildren();
+  list.replaceChildren();$('nextSteps').replaceChildren();display('nextSteps',false);
   const valid=['min','max'].every(k=>$(k).value!==''&&$(k).validity.valid);
   $('saveReport').disabled=!valid;
   if(!valid){text('score','Check target values'); return;}
   const tests=Kit.report(meta,target()), count=tests.filter(t=>!t.pass).length;
   text('score', !tests.length?'No targets set':count?count+' to review':'All targets met');
   $('score').className= !tests.length?'muted':count?'review':'good';
+  const notes=Kit.advice(meta,target());
+  for(const note of notes)$('nextSteps').append(make('p',note,'note'));
+  display('nextSteps',notes.length>0);
   for(const item of tests) {
     const row=make('div','','bar'), left=make('span',item.name);
     left.append(make('small','Target '+item.goal));
@@ -903,10 +1150,12 @@ function results() {
   }
 }
 on('saveReport',()=>{
-  if(!meta) return;
-  const report = {version:'1.1.0',media:meta,container:info,target:target(),checks:Kit.report(meta,target()),
+  if(!meta||$('saveReport').disabled) return;
+  updateSub();
+  const report = {version:'1.2.0',media:meta,container:info,target:target(),notes:Kit.advice(meta,target()),checks:Kit.report(meta,target()),
     audio:sound?{samplePeakDbfs:sound.peak,rmsDbfs:sound.rms,silentValue:null,quietRangesSeconds:sound.gaps,decodedChannels:sound.channels}:null,
     audioStatus:$('scanMsg').textContent,
+    subtitleStatus:!$('source').value.trim()?'empty':!captions?'invalid':!captions.canSave?'blocked':captions.flagged?'review':'ok',
     subtitles:captions?.items.length?{cueCount:captions.items.length,adjustments:captions.changed,offsetMs:Number($('shift').value),
       review:captions.items.filter(c=>c.issues.length).map(({id,issues,start,end})=>({id,issues,startMs:start,endMs:end}))}:null};
   save(JSON.stringify(report,null,2),'video-check.json','application/json');
@@ -916,8 +1165,8 @@ async function scan() {
   const token=version;
   $('scan').disabled=true;display('scan',false);
   const note=s=>text('scanMsg',s);
-  if(info && info.tracks.length && !info.tracks.some(t=>t.kind==='soun')) {display('scan',false);return note('No audio track in the movie metadata.');}
-  if(file.size>65e6 || meta.seconds>720) return note('Skipped to protect device memory. Scan a clip up to 65 MB and 12 minutes.');
+  if(meta.audio==='missing') {display('scan',false);return note('No audio track in the movie metadata.');}
+  if(file.size>65e6 || meta.containerSeconds>720) return note('Skipped to protect device memory. Scan a clip up to 65 MB and 12 minutes.');
   if(!window.OfflineAudioContext) return note('This browser has no offline audio decoder.');
   scanning=true;
   note('Measuring audio on this device…');
@@ -929,6 +1178,10 @@ async function scan() {
     if(token!==version) return;
     const channels=Array.from({length:decoded.numberOfChannels},(_,i)=>decoded.getChannelData(i));
     sound=Kit.audio(channels,decoded.sampleRate);
+    if(meta.audio==='unknown'){
+      meta.audio='decoded';
+      text('more',mediaDetails(meta));display('more',true);
+    }
     const count=sound.gaps.length;
     note((count? count+' quiet '+(count===1?'passage':'passages')+' to review.':'No long quiet passages detected.')+
       (sound.peak!==null&&sound.peak>=-.1?' Peak near full scale. Listen for distortion.':'')+
@@ -976,7 +1229,7 @@ on('clearSub',()=>replaceText(''));
 let timer;
 $('source').oninput=()=>{
   previousText=null; display('sampleNote',false); $('srt').disabled=$('vtt').disabled=true;
-  display('fitBox',false);
+  display('fitBox',false);display('cuePanel',false);captions=null;overlay();
   clearTimeout(timer);timer=setTimeout(updateSub,180);
 };
 for (const id of ['shift','trim']) $(id).oninput=updateSub;
@@ -1021,7 +1274,8 @@ function updateSub() {
       text('fixDemo',fixed?'Undo fix':'Fix overlap');
     }
   }catch(e){text('summary',e.message);$('summary').className='note review';}
-  $('srt').disabled=$('vtt').disabled=!captions?.canSave;
+  if(file&&!meta && captions?.items.length)text('summary','Checking video duration before saving…');
+  $('srt').disabled=$('vtt').disabled=!!(file&&!meta)||!captions?.canSave;
   display('cuePanel',!!captions?.items.length);
   drawCues();overlay();
 }
@@ -1044,20 +1298,20 @@ function drawCues() {
 }
 function overlay() {
   const now=v.currentTime*1000;
-  const cue = mode==='subtitles' && captions?.items.find(c=>c.start<=now&&now<c.end);
-  const s = cue ? cue.text : '';
+  const cue = file && mode==='subtitles' && captions?.items.find(c=>c.start<=now&&now<c.end);
+  const s = cue ? cue.text.replace(/<\/?(?:b|i|u)>/gi,'') : '';
   if (currentText!==s){currentText=s;text('overlay',s);display('overlay',!!s);}
 }
 v.ontimeupdate=overlay;
 v.onseeked=overlay;
 for(const ext of ['vtt','srt']) on(ext,()=>{
   updateSub();
-  if(captions?.canSave) save(Kit.serialize(captions.items,ext==='vtt'),'captions.'+ext,ext==='vtt'?'text/vtt;charset=utf-8':'application/x-subrip;charset=utf-8');
+  if(!$(ext).disabled && captions?.canSave) save(Kit.serialize(captions.items,ext==='vtt'),'captions.'+ext,ext==='vtt'?'text/vtt;charset=utf-8':'application/x-subrip;charset=utf-8');
 });
 
 // Transcode in real time. Request only encoders advertised by this browser.
 const formats = [];
-if(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream && window.AudioContext) {
+if(window.MediaRecorder?.isTypeSupported && HTMLCanvasElement.prototype.captureStream && window.AudioContext) {
   for(const [ext,name,types] of [
     ['mp4','MP4',['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1.42001f,mp4a.40.2','video/mp4']],
     ['webm','WebM',['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm']]
@@ -1078,13 +1332,13 @@ function plan() {
   try{
     const goal=Number($('goal').value);
     if(!$('goal').validity.valid || !goal) throw Error('Choose a target between 0.01 and 500 MB.');
-    const audioK=info?.tracks.length && !info.tracks.some(t=>t.kind==='soun') ? 0 : 96;
-    const kbps=Kit.budget(meta.seconds,goal,audioK);
+    const audioK=meta.audio==='missing' ? 0 : 96;
+    const kbps=Kit.budget(meta.containerSeconds,goal,audioK);
     const dims=Kit.dims(meta.w,meta.h,Number($('edge').value));
     const format=formats.find(f=>f.ext===$('type').value);
     const msg=dims.join(' × ')+' · '+kbps+' kb/s video'+(audioK?' · 96 kb/s audio':'');
     const filter='scale='+dims.join(':')+':flags=lanczos,setsar=1';
-    text('command','ffmpeg -n -i input.mp4 -map 0:v:0 -map "0:a:0?" -vf "'+filter+'" -c:v libx264 -pix_fmt yuv420p -b:v '+kbps+'k -c:a aac -b:a 96k -ar 48000 -ac 2 -movflags +faststart output.mp4');
+    text('command','ffmpeg -n -i input.mp4 -map 0:v:0 -map "0:a:0?" -vf "'+filter+'" -c:v libx264 -pix_fmt yuv420p -r 30 -b:v '+kbps+'k -c:a aac -b:a 96k -ar 48000 -ac 2 -movflags +faststart output.mp4');
     display('cli',true);
     if(!format) throw Error('Browser recording unavailable. Use the FFmpeg option below.');
     text('plan',msg+(goal*1e6>=file.size?'. This target may produce a larger copy.':''));
@@ -1119,7 +1373,7 @@ function finish(task) {
   if(job!==task) return;
   job=null;
   const {media,ctx,stream,rec,chunks,format,goal}=task;
-  clearInterval(task.watchdog);
+  clearInterval(task.watchdog);clearTimeout(task.startTimer);
   clearInterval(task.animation);v.hidden=false;
   if(media){media.onended=media.onerror=media.onplaying=null;media.pause();media.removeAttribute('src');media.load();media.remove();}
   stream?.getTracks().forEach(t=>t.stop());
@@ -1139,19 +1393,27 @@ function finish(task) {
     $('download').href=url;
     $('download').download='creator-copy.'+format.ext;
     text('outDetail',details+' · '+preview.videoWidth+' × '+preview.videoHeight);
+    const showNotes=info=>{
+      if(url!==outputURL)return;
+      const warnings=Kit.recordingNotes(out.size,goal,file.size,format.ext,info,task.audioK>0);
+      $('outputNotes').replaceChildren(...warnings.map(w=>make('p',w)));
+      display('outputNotes',warnings.length>0);
+    };
+    showNotes(null);
     if(format.ext==='mp4') Kit.mp4(out).then(info=>{
+      showNotes(info);
       if(url!==outputURL||!info) return;
       const tags=info.tracks.map(t=>t.codec).filter(Boolean);
       text('outDetail',$('outDetail').textContent+' · '+tags.join(' / '));
     }).catch(()=>{});
-    text('jobStatus','Copy ready. Check the picture and audio before sharing.');
-    if((task.drawn||0)/meta.seconds<15 && meta.seconds>1) text('jobStatus','Slow rendering detected. Check for skipped frames or use the FFmpeg option.');
+    text('jobStatus','Recording finished. Check the picture and audio before sharing.');
+    if((task.drawn||0)/meta.containerSeconds<15 && meta.containerSeconds>1) text('jobStatus','Slow rendering detected. Check for skipped frames or use the FFmpeg option.');
     display('output',true);
     const verifyDuration=()=>{
       if(url!==outputURL) return;
       if(Number.isFinite(preview.duration)){
         preview.ondurationchange=null;
-        if(Math.abs(preview.duration-meta.seconds)>Math.max(.5,.03*meta.seconds)){
+        if(Math.abs(preview.duration-meta.containerSeconds)>Math.max(.5,.03*meta.containerSeconds)){
           text('jobStatus','Timing differs from the source. Check the copy or use FFmpeg.');
         }
       }
@@ -1166,9 +1428,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden) abort('Exp
 window.addEventListener('hashchange',()=>{if(job)abort('Cancelled when leaving the compressor.');});
 on('start',async()=>{
   if(!preset||job||!file) return;
+  if(batchBusy) return text('jobStatus','Finish or stop the batch before recording a copy.');
   v.pause();clearOutput();lock(true);$('progress').value=0;
   const task=job={...preset,chunks:[],written:0,problem:null};
   const {dims,format,kbps,audioK}=task;
+  task.startTimer=setTimeout(()=>{if(job===task&&!task.started)abort('Encoder did not start. Try a different format.');},18000);
   text('jobStatus','Preparing encoder…');
   try{
     const media=task.media=document.createElement('video');
@@ -1201,7 +1465,7 @@ on('start',async()=>{
     const frame=()=>{
       if(task!==job || rec.state==='inactive') return;
       if(media.readyState>=2) { draw.drawImage(media,0,0,...dims); videoTrack.requestFrame?.(); frames++; task.drawn=frames; }
-      $('progress').value=media.currentTime/meta.seconds;
+      $('progress').value=media.currentTime/meta.containerSeconds;
       const status='Recording '+Math.min(100,Math.floor(100*$('progress').value))+'% · Keep this tab open';
       if($('jobStatus').textContent!==status) text('jobStatus',status);
 
@@ -1233,6 +1497,228 @@ view();
 if(sharedDemo) addEventListener('DOMContentLoaded',()=>{
   if(!file && !$('source').value.trim()) $('demo').click();
 },{once:true});
+
+
+
+// Batch inspection uses one detached player at a time. The list stores only
+// a File handle and a few numbers per clip. Decoded frames are not retained.
+$('batchPoster').src=$('land').src;
+let batchRows=[], batchBusy=false, batchRun=0, pendingProbe=null;
+const batchMax=12;
+function probeVideo(f,signal,decode=false){
+  return new Promise((resolve,reject)=>{
+    if(!f.size||signal?.aborted)return reject(Error('Cannot read this clip.'));
+    const source=URL.createObjectURL(f), player=document.createElement('video');
+    let done=false, seeking=false;
+    const timeout=setTimeout(()=>end(),15000);
+    function cancel(){end();}
+    function end(value){
+      if(done)return;
+      done=true;
+      clearTimeout(timeout);
+      signal?.removeEventListener('abort',cancel);
+      player.onloadedmetadata=player.onerror=player.ondurationchange=player.onloadeddata=null;
+      player.removeAttribute('src');player.load();URL.revokeObjectURL(source);
+      if(value)resolve(value);else reject(Error('No playable video metadata.'));
+    }
+    function measured(){
+      if(!player.videoWidth||!player.videoHeight)return end();
+      if(!(Number.isFinite(player.duration)&&player.duration>0)){
+        if(seeking)return;
+        seeking=true;
+        player.ondurationchange=measured;
+        try{player.currentTime=1e8;}catch{end();}
+        return;
+      }
+      if(decode && player.readyState<2)return;
+      end({w:player.videoWidth,h:player.videoHeight,seconds:player.duration,bytes:f.size});
+    }
+    signal?.addEventListener('abort',cancel,{once:true});
+    player.preload=decode?'auto':'metadata';player.muted=true;player.playsInline=true;
+    player.onerror=()=>end();
+    player.onloadedmetadata=measured;
+    if(decode)player.onloadeddata=measured;
+    player.src=source;
+  });
+}
+function batchMessage(note=''){text('batchWarning',note);display('batchWarning',!!note);}
+function refreshSummary(){
+  const rep=Kit.batchReport(batchRows), n=batchRows.length, c=rep.counts;
+  text('batchCount',n?n+' video'+(n===1?'':'s'):'No videos yet');
+  display('batchTools',n>0);display('batchPrivacy',n>0);
+  display('batchStop',batchBusy);display('batchClear',!batchBusy);
+  $('batchDemo').disabled=$('batchOpen').disabled=batchBusy||n>=batchMax;
+  $('batchSave').disabled=batchBusy||!n||!!c['invalid target'];
+  const parts=[];
+  if(batchBusy)parts.push('Checked '+(n-(c.pending||0))+' of '+n);
+  for(const [key,label] of [['met','passed'],['review','to review'],['unreadable','unreadable'],['no targets','without targets'],['invalid target','invalid settings']]){
+    if(c[key])parts.push(c[key]+' '+label);
+  }
+  text('batchStatus',n?parts.join('  ·  '):'Vertical clips start with Short / Reel targets. You can change each target.');
+}
+function drawBatchRow(row){
+  const card=row.card;
+  card.replaceChildren();
+  const bar=make('div','','bar'), heading=make('div'), title=make('h3',(batchRows.indexOf(row)+1)+'. '+row.file.name);
+  title.dir='auto';
+  heading.append(title);
+  const remove=make('button','×','quiet icon');
+  remove.setAttribute('aria-label','Remove clip '+(batchRows.indexOf(row)+1));
+  remove.onclick=()=>{
+    batchRows=batchRows.filter(x=>x!==row);
+    card.remove();
+    batchRows.forEach(drawBatchRow);
+    refreshSummary();batchMessage();
+  };
+  remove.disabled=batchBusy;
+  bar.append(heading,remove);card.append(bar);
+  const m=row.media;
+  if(!m){
+    if(row.error){
+      card.append(make('p','Could not read this clip. Check its format or try a playable MP4 or WebM.','review'));
+      const retry=make('button','Retry','small');retry.disabled=batchBusy;
+      retry.onclick=()=>{row.error=false;runBatch([row]);};card.append(retry);
+    }else card.append(make('p','Waiting for local metadata…','note'));
+    return;
+  }
+  heading.append(make('p',m.w+' × '+m.h+'  ·  '+duration(m.seconds)+'  ·  '+size(m.bytes),'meta'));
+  const pick=make('label','Target','bar'),select=document.createElement('select');
+  for(const [k,p] of Object.entries(profiles))select.add(new Option(p.name,k));
+  select.value=row.profile;pick.append(select);card.append(pick);
+  const limits=make('details','');
+  limits.append(make('summary','Edit limits'));card.append(limits);
+  const controls={};
+  for(const [key,caption,unit,max] of [['min','Minimum duration','sec',86400],['mb','Maximum size','MB',100000]]){
+    const label=make('label',caption,'field'),slot=make('span','','unit'),input=document.createElement('input');
+    Object.assign(input,{type:'number',step:'any',min:'0',max:String(max),inputMode:'decimal',value:String(row[key])});
+    controls[key]=input;
+    input.oninput=()=>{row[key]=input.value!==''&&input.validity.valid?Number(input.value):null;update();};
+    slot.append(input,make('span',unit));label.append(slot);limits.append(label);
+  }
+  const stats=make('div',''),notes=make('div','','notes'),foot=make('div','','bar batchBottom');
+  const tag=make('strong',''), open=make('button','Open clip','small');
+  open.disabled=batchBusy;foot.append(tag,open);
+  card.append(stats,make('p',mediaDetails(m),'note'),notes,foot);
+  function update(){
+    const report=Kit.batchReport([row]).items[0];
+    stats.replaceChildren();notes.replaceChildren();
+    for(const item of report.checks||[]){
+      const line=make('div','','line');
+      line.append(make('span',item.name+' · '+item.goal),make('span',item.pass?'Pass':'Review',item.pass?'good':'review'));
+      stats.append(line);
+    }
+    for(const note of report.notes||[])notes.append(make('p',note));
+    if(report.status==='invalid target')notes.append(make('p','Check the limits. Use 0 to skip a numeric target.'));
+    const labels={met:'Targets met',review:'Review','no targets':'No targets set','invalid target':'Check limits'};
+    tag.textContent=labels[report.status];tag.className=report.status==='met'?'good':report.status==='no targets'?'muted':'review';
+    open.disabled=batchBusy||report.status==='invalid target';
+    refreshSummary();
+  }
+  select.onchange=()=>{
+    row.profile=select.value;
+    for(const key of ['min','mb'])controls[key].value=String(row[key]=profiles[row.profile][key]);
+    update();
+  };
+  open.onclick=()=>{
+    if(job||batchBusy)return;
+    if(file && file!==row.file && (outputURL||($('source').value.trim()&&previousText===null)) &&
+      !confirm('Change videos? A compressed preview will be removed. Your edited captions will stay in the editor.'))return;
+    selectProfile(row.profile);
+    $('min').value=row.min;$('max').value=row.mb;
+    if(file!==row.file)loadFile(row.file,row.sample);else results();
+    location.hash='check';
+  };
+  update();
+}
+async function runBatch(rows){
+  const run=++batchRun;
+  batchBusy=true;batchMessage();batchRows.forEach(drawBatchRow);refreshSummary();
+  for(const row of rows){
+    const controller=pendingProbe=new AbortController();
+    try{
+      const raw=await probeVideo(row.file,controller.signal);
+      if(run!==batchRun)return;
+      const boxes=await Kit.mp4(row.file).catch(()=>null);
+      if(run!==batchRun)return;
+      row.media=Kit.inspectMedia(raw,boxes);
+      row.profile=Kit.presetFor(row.media);
+      const {min,mb}=profiles[row.profile];Object.assign(row,{min,mb});
+    }catch{
+      if(run!==batchRun)return;
+      row.error=true;
+    }
+    drawBatchRow(row);refreshSummary();
+  }
+  if(run!==batchRun)return;
+  pendingProbe=null;batchBusy=false;batchRows.forEach(drawBatchRow);refreshSummary();
+}
+function queueVideos(inputs,sample=false){
+  if(job||batchBusy)return;
+  const files=Array.from(inputs);
+  if(!files.length)return;
+  if(files.length+batchRows.length>batchMax)return batchMessage('Add up to '+(batchMax-batchRows.length)+' more clips. No files were added.');
+  const rows=files.map(file=>({file,sample,card:make('article','','panel batchItem')}));
+  batchRows.push(...rows);
+  $('batchList').append(...rows.map(r=>r.card));
+  runBatch(rows);
+}
+on('batchOpen',()=>$('batchPick').click());
+$('batchPick').onchange=e=>{queueVideos(e.target.files);e.target.value='';};
+on('batchDemo',()=>queueVideos([sampleFile()],true));
+on('batchStop',()=>{
+  batchRun++;pendingProbe?.abort();pendingProbe=null;batchBusy=false;
+  for(const r of batchRows)if(!r.media&&!r.error)r.card.remove();
+  batchRows=batchRows.filter(r=>r.media||r.error);
+  batchRows.forEach(drawBatchRow);refreshSummary();batchMessage('Stopped. Completed checks are still here.');
+});
+on('batchClear',()=>{
+  batchRows=[];$('batchList').replaceChildren();batchMessage();refreshSummary();
+});
+on('batchSave',()=>{
+  if(!batchBusy && !$('batchSave').disabled)
+    save(JSON.stringify(Kit.batchReport(batchRows),null,2),'batch-check.json','application/json');
+});
+for(const type of ['dragover','dragleave','drop'])$('batchZone').addEventListener(type,e=>{
+  e.preventDefault();$('batchZone').classList.toggle('over',type==='dragover');
+  if(type==='drop')queueVideos(e.dataTransfer.files);
+});
+
+// This diagnostic uses only the public, built-in sample. No device IDs,
+// user agent, filenames or local media are included in its optional report.
+let deviceResult=null;
+on('deviceStart',async()=>{
+  $('deviceStart').disabled=true;$('deviceResults').replaceChildren();display('deviceSave',false);
+  const hi=$('english').getAttribute('aria-pressed')==='false';
+  text('deviceStatus',hi?'जाँच चल रही है…':'Testing the built-in sample…');
+  try{
+    const f=sampleFile();
+    const [picture,audio]=await Promise.allSettled([probeVideo(f,null,true),testAudio(f)]);
+    const ok=picture.status==='fulfilled'&&picture.value.w===864&&picture.value.h===486;
+    const quiet=audio.status==='fulfilled'&&audio.value.gaps.some(([a,b])=>a<=4.25&&b>=5.25);
+    const recordings=formats.map(f=>f.name);
+    const rows=[[hi?'तस्वीर':'Sample picture',ok],[hi?'आवाज़ और ख़ामोशी':'Sound and quiet gap',quiet],
+      [hi?'एक्सपोर्ट विकल्प':'Recorder options',recordings.join(' / ')||false]];
+    for(const [label,value] of rows){
+      const bar=make('div','','bar');
+      bar.append(make('span',label),make('span',typeof value==='string'?value:value?(hi?'सफल':'Pass'):(hi?'जाँचें':'Review'),value?'good':'review'));
+      $('deviceResults').append(bar);
+    }
+    deviceResult={version:'1.2.0',samplePictureDecoded:ok,sampleAudioGapDetected:quiet,advertisedRecordingFormats:recordings};
+    text('deviceStatus',hi?'यह जाँच नमूने पर हुई है। सेव की गई कॉपी को चलाकर भी देखें।':'Recorder options come from the browser. Play back a saved copy to verify actual recording.');
+    display('deviceSave',true);
+  }catch{
+    text('deviceStatus',hi?'इस ब्राउज़र में जाँच नहीं हो पाई।':'Could not start the sample check in this browser.');
+  }finally{$('deviceStart').disabled=false;}
+});
+async function testAudio(f){
+  const ctx=new OfflineAudioContext(2,1,24000);
+  let timeout;
+  try{
+    const result=await Promise.race([ctx.decodeAudioData(await f.arrayBuffer()),new Promise((_,reject)=>{timeout=setTimeout(reject,12000);})]);
+    return Kit.audio(Array.from({length:result.numberOfChannels},(_,i)=>result.getChannelData(i)),result.sampleRate);
+  }finally{clearTimeout(timeout);}
+}
+on('deviceSave',()=>{if(deviceResult)save(JSON.stringify(deviceResult,null,2),'browser-check.json','application/json');});
 
 
 </script>

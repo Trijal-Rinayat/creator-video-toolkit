@@ -1,10 +1,28 @@
 # Creator Video Toolkit
 
-[**Try the 10-second demo**](https://trijal-rinayat.github.io/creator-video-toolkit/?demo=1) · [Open the toolkit](https://trijal-rinayat.github.io/creator-video-toolkit/) · [Download the offline app](https://github.com/Trijal-Rinayat/creator-video-toolkit/releases/latest/download/index.html) · [Give feedback](https://github.com/Trijal-Rinayat/creator-video-toolkit/issues/new)
+[**Check a batch**](https://trijal-rinayat.github.io/creator-video-toolkit/#batch) · [Try the 10-second demo](https://trijal-rinayat.github.io/creator-video-toolkit/?demo=1) · [Open one video](https://trijal-rinayat.github.io/creator-video-toolkit/) · [Download the offline app](https://github.com/Trijal-Rinayat/creator-video-toolkit/releases/latest/download/index.html)
 
-Check a cut before sharing it. Find a quiet passage, fix overlapping captions, check the duration and dimensions, or make a smaller copy. Your footage stays on your device. The browser app and optional command line share the same checks.
+A local video checker for people delivering the same story in several formats. Check a feature, a short and a reel together. Review the end of the picture, find quiet passages, fix caption timing and make a smaller copy. No account or file upload is required.
 
-[![Creator Video Toolkit showing the Last light clip and its subtitle timing](preview.jpg)](https://trijal-rinayat.github.io/creator-video-toolkit/?demo=1)
+[![Creator Video Toolkit with a sunset scene and the first two subtitle intervals](preview.jpg)](https://trijal-rinayat.github.io/creator-video-toolkit/?demo=1)
+
+## Check several exports at once
+
+1. Open [Batch](https://trijal-rinayat.github.io/creator-video-toolkit/#batch) and select up to 12 videos. You can also drop a group of files onto the main video picker.
+2. Confirm each suggested target. Portrait starts with Short / Reel, landscape starts with Long video, and square clips start with Custom. **Edit limits** changes just that clip. An unreadable file has its own retry button and other checks continue.
+3. **Open clip** takes the chosen video and its limits into Video check. Inspect audio there, then return to Batch to continue. Batch checks metadata only.
+4. **Save summary** downloads JSON with numbered clips. It excludes filenames, video frames, device identifiers and caption text. Keep the original order to match entries to files.
+
+### Why picture duration matters
+
+A 59-second video track with a 60-second soundtrack can look like a minute-long file. With a 60-second target, the checker flags the missing second of picture. It also uses the picture boundary for subtitle repair. Where a separate video duration cannot be established, the app labels the playback duration used. It cannot identify a freeze frame or tell where a story ends.
+
+### Test your phone
+
+Open **Guide → Check this browser**. The app tests the bundled WebM picture and an intentional gap in the soundtrack. It lists recording formats advertised by your browser. Always play a saved copy to check encoding and sync. Optional test results contain the app version, two checks and the format names. Nothing is sent automatically.
+
+**हिन्दी** — फ़ोन पर **Guide → हिन्दी → ब्राउज़र जाँचें** दबाएँ। **Batch → Choose videos** से कई वीडियो एक साथ चुन सकते हैं। **Open clip** से आवाज़ जाँचें। फ़ाइलें आपके डिवाइस पर ही रहती हैं।
+
 
 ## Fix your first overlap
 
@@ -69,6 +87,8 @@ node check.mjs --video feature.mp4 --profile wide --min 480 --mb 50 > report.jso
 
 The `--fit` option needs both a video and subtitles. It returns an error when no single offset within ±1 hour can preserve all original intervals inside the video. See `requestedMs`, `offsetMs`, `trimmed` and `canSave` in the subtitle report. Combine it with `--trim` to shorten overlaps after shifting.
 
+The report includes `media.seconds` for delivery timing, `media.containerSeconds` for playback length and `media.timing` for the source of the measurement. When both duration fields are absent, the CLI inspects video packet timestamps. This estimate is bounded by the probe output limit. The browser and CLI may report slightly different times for WebM.
+
 The default CLI profile is `any`. Use `--profile short` or `--profile wide` for the above presets. Without `--audio`, the CLI reads video metadata without decoding sound. It refuses to overwrite a subtitle destination. Run it on trusted local media only.
 
 | Exit code | Meaning |
@@ -87,22 +107,48 @@ A valid report goes to standard output, including when the exit code is 1. Error
 - Browser recording can drop or duplicate frames, change timing or exceed the size target. An MP4 container can hold different codecs. For H.264/AAC output, use the generated FFmpeg command on a computer, then recheck the file. Review the last few seconds of every export. Keep the original.
 - The HTML includes the source, CSS, original illustrated WebM example and thumbnail. The example has a generated wind-like test sound with an intentional quiet interval. No private user footage is included.
 
-## Testing
+## Development
+
+Node.js 20 or newer can rebuild the self-contained page. No package installation is needed. The checked-in `index.html` is the distributable and works on its own. Keep it in sync with the editable sources.
+
+| File | Purpose |
+| --- | --- |
+| `index.template`, `style.css`, `icons.json` | Interface, responsive layout and icons |
+| `engine.js` | Shared timing, parsing, batch, audio and video checks |
+| `client.js`, `batch.js` | Single clip tools, multi-file queue and browser checks |
+| `links.js` | Public sample link and editable feedback templates |
+| `sunset.webm`, `poster.webp` | Built-in example and poster |
+| `build.mjs` | Offline build, syntax and element checks |
+| `check.mjs` | Command-line interface using the engine embedded in the page |
 
 ```sh
+# Rebuild after editing, then confirm the page matches its sources
+node build.mjs
+node build.mjs --check
+
+# Pure logic, offline packaging, privacy and CLI checks
 node --test toolkit.test.mjs
+
+# Also exercise both FFmpeg and ffprobe on synthetic clips
+node --test toolkit.test.mjs media.test.mjs
 ```
 
-The tests use the embedded engine and check subtitle timing, audio, MP4 metadata, share links and the command line on temporary files. No npm install is required. The tests do not replace device playback checks.
+The media tests need FFmpeg with the MPEG-4, AAC and libvpx encoders. They create temporary files and remove them after the run. The suite checks rotation, missing audio, encoded silence, a longer soundtrack, subtitle bounds and WebM packet timing.
 
-For manual regression testing, follow the example above, try an actual phone recording, check a video with no audio and save both subtitle formats. Reopen the saved files and verify duration, the last cue, and whether the audio stays in sync.
+## Before a release
+
+- Try the sample in Chrome, then test an actual phone you have access to. Record the browser version and any untested device classes in your review.
+- Select a batch with a short picture, missing audio and an unreadable clip. Check the order, change one limit and inspect the downloaded summary for private text.
+- Fix the sample overlap, compare both subtitle formats and verify the last cue. Try an offset of 2,500 ms with trimming on, then use **Fit to video**.
+- Save a compressed copy and play the ending with audio. Check the actual size and the reported codec tags. Browser recording can exceed its budget.
+- Verify the HTML attached to the release matches the tested build. Keep older versions available through [Releases](https://github.com/Trijal-Rinayat/creator-video-toolkit/releases).
 
 ## Contributing
 
-Open **Give feedback** in the app for an editable bug report or feature idea, or [start an issue here](https://github.com/Trijal-Rinayat/creator-video-toolkit/issues/new). GitHub issues are public. Report one reproducible problem per issue. Include browser and OS versions, expected and actual behavior, and the smallest synthetic example that reproduces the issue. Keep personal footage, private captions and credentials out of issues. A useful first contribution is a test case for a language, device or export format that behaves differently.
+Use **Give feedback** in the app for an editable bug report or feature suggestion, or [open an issue](https://github.com/Trijal-Rinayat/creator-video-toolkit/issues/new). Include the browser, operating system, steps, expected behavior and actual result. A small, synthetic example is ideal. GitHub issues are public. Leave out personal footage, filenames, contact details and private captions.
 
-For code changes, edit the `engine` script in `index.html` for shared logic, the `public-links` script for share and issue URLs, the next script for browser behavior, or `check.mjs` for CLI behavior. Add a regression test and run the suite before opening a pull request. Preserve the standalone offline workflow.
+For a code contribution, edit the source files, add a regression test, rebuild and include the updated single-file page. Keep processing local and preserve the ability to use the HTML offline.
 
 ## License
 
-[MIT](LICENSE.txt) covers the code and included example. Media you open remains your own.
+[MIT](LICENSE.txt) covers the code and bundled example. Files you open remain your own.

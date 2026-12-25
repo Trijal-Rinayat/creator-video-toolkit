@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<meta name="description" content="Check video dimensions, size and audio, repair captions and compress a clip on your own device. An offline, open-source toolkit for creators.">
+<title>Creator Video Toolkit · Video checks and subtitle repair</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Creator Video Toolkit">
+<meta property="og:description" content="Find quiet gaps, fix subtitle timing and check your video locally. Try the 10-second example on your phone.">
+<meta property="og:image" content="https://trijal-rinayat.github.io/creator-video-toolkit/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Creator Video Toolkit with the sample sunset clip and the subtitle timeline">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+@@style@@
+</style>
+</head>
+<body>
+@@icons@@
+<header><div class="wrap top">
+ <a class="brand" href="#check" aria-label="Creator Video Toolkit home">
+ <svg width="38" height="39" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#AE98FF" d="M5 7.7a4 4 0 0 1 6-3.48l22 12.26a4 4 0 0 1 0 7.04l-22 12.3a4 4 0 0 1-6-3.5V24l7-4v7.2L25 20l-13-7.2v3.6l-7 4z"/><path d="M18 10 33 5l-3 9z" fill="#E5DCFF"/></svg>
+ <span>Creator Video Toolkit</span></a>
+ <nav aria-label="Tools">
+  <a href="#check" aria-current="page">~video~<span>Video<span class="fullName"> check</span></span></a>
+  <a href="#subtitles">~sub~Subtitles</a>
+  <a href="#compress">~compress~Compress</a>
+  <a href="#batch">~batch~Batch</a>
+ </nav>
+ <div class="headerActions"><button class="quiet" id="guide">~help~Guide</button><button class="quiet" id="shareOpen" aria-label="Share demo" title="Share demo">~share~<span>Share demo</span></button></div>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <h1 id="title">Check your video</h1>
+  <span class="local">~shield~Files stay on this device</span>
+ </div>
+ <input type="file" id="pick" accept="video/*,.mov,.m4v,.webm" hidden>
+ <input type="file" id="pickSub" accept=".srt,.vtt,text/vtt,application/x-subrip,text/plain" hidden>
+ <noscript>This local tool needs JavaScript. Open the downloaded file in a browser with JavaScript enabled.</noscript>
+ <div id="alert" role="alert" class="error" hidden></div>
+ <section id="batch" aria-labelledby="title" hidden>
+   <input id="batchPick" type="file" accept="video/*,.mov,.m4v,.webm" multiple hidden>
+   <div class="panel batchTop" id="batchZone">
+    <div class="batchVisual" aria-hidden="true"><img id="batchPoster" alt=""><i></i></div>
+    <div class="batchLead">
+     <h2>Check a set of videos</h2>
+     <p class="note">Choose up to 12 clips. Compare duration, shape, size and available audio track details. Files stay on this device.</p>
+     <div class="actions"><button class="primary" id="batchOpen">~folder~Choose videos</button><button id="batchDemo" class="plain violet">~play~Try sample</button></div>
+    </div>
+   </div>
+   <div class="bar batchTools">
+    <div><h2 id="batchCount">No videos yet</h2><p class="note" id="batchStatus" role="status">Vertical clips start with Short / Reel targets. You can change each target.</p></div>
+    <div class="actions" id="batchTools" hidden>
+     <button class="small plain muted" id="batchClear">Clear all</button>
+     <button class="small" id="batchStop" hidden>Stop</button>
+     <button class="small" id="batchSave" disabled>~report~Save summary</button>
+    </div>
+   </div>
+   <p id="batchWarning" class="error" role="alert" hidden></p>
+   <div id="batchList"></div>
+   <p class="note" id="batchPrivacy" hidden>Summary uses clip numbers. It excludes filenames, captions and footage. Open a clip in Video check to scan its sound.</p>
+ </section>
+
+ <div id="work" class="work">
+  <div class="column" id="media">
+    <div id="drop">
+     <div class="art" aria-hidden="true">
+      <div class="film"></div><div class="still"><img alt="" id="land" src="data:image/webp;base64,@@poster@@"><span>~play~</span></div>
+     </div>
+     <h2><span class="desktop">Drop a video here</span><span class="touch">Add a video</span></h2>
+     <p>MP4, MOV or WebM</p>
+     <button id="browse" class="primary big">~folder~Choose video</button>
+     <button id="demo" class="plain violet">~play~Try sample clip</button>
+    </div>
+    <section class="panel" id="loaded" hidden>
+      <div class="bar"><strong class="file" id="filename"></strong><button id="remove" title="Remove video" aria-label="Remove video" class="quiet icon">~close~</button></div>
+      <div class="screen"><video id="player" controls playsinline preload="metadata"></video><div id="overlay" hidden></div></div>
+      <div class="bar"><span id="stats" class="note"></span><button id="replace" class="plain violet">~folder~Change video</button></div>
+      <p class="note" id="more" hidden></p>
+      <div id="sampleNote" hidden>
+       <p class="note" id="sampleCheck">This sample has a quiet passage and two overlapping captions.</p>
+       <div class="demoMessage" id="demoLesson" hidden>
+        <div><strong id="lessonTitle">Two captions overlap</strong><p class="note" id="lessonHint"></p></div>
+        <button id="fixDemo" class="small primary">Fix overlap</button>
+       </div>
+      </div>
+    </section>
+    <section class="panel" id="levels" hidden>
+     <div class="bar"><h2>~audio~Audio levels</h2><button class="small" id="scan">Scan audio</button></div>
+     <p class="note" id="scanMsg" role="status"></p>
+     <div id="analysis" hidden>
+     <canvas id="wave" height="90" width="800" aria-label="Audio waveform, from start to end"></canvas>
+     <div class="bar" id="numbers"></div><div id="gaps" class="actions"></div>
+     </div>
+    </section>
+    <div class="panel compact" hidden id="noMedia"><h2>~video~Compare with video</h2><p class="note">Load a clip to preview captions and spot cues that run past the end.</p><button id="linkVideo">~folder~Choose video</button></div>
+  </div>
+  <div class="column" id="check">
+   <section class="panel" id="targets">
+    <div class="bar"><h2>~tune~Export target</h2><button id="reset" class="plain muted">~reset~Reset</button></div>
+    <div class="profiles" role="group" aria-label="Select export target">
+     <button data-key="short" aria-pressed="true">~tall~<span>Short / Reel</span><small>9:16</small></button>
+     <button data-key="wide" aria-pressed="false">~wide~<span>Long video</span><small>16:9</small></button>
+     <button data-key="any" aria-pressed="false">~all~<span>Custom</span><small>Any ratio</small></button>
+    </div>
+    <div class="field"><label for="min">~clock~Minimum duration</label><div class="unit"><input id="min" type="number" inputmode="decimal" min="0" max="86400" step="any" value="60"><span>sec</span></div></div>
+    <div class="field"><label for="max">~drive~Maximum file size</label><div class="unit"><input id="max" type="number" inputmode="decimal" step="any" min="0" max="100000" value="6"><span>MB</span></div></div>
+    <p class="tip">~info~<span>These are editable targets. Set either value to 0 to skip that check.</span></p>
+   </section>
+   <section class="panel" hidden id="results">
+     <div class="bar"><h2>Results</h2><span id="score" role="status"></span></div><div id="tests"></div>
+     <div id="nextSteps" hidden></div>
+     <div class="actions"><button class="primary" id="saveReport">~report~Save report</button><button id="goSub">~sub~Check subtitles</button></div>
+   </section>
+  </div>
+  <div class="column" id="subtitles" hidden>
+   <section class="panel">
+    <div class="bar"><h2>~sub~Caption timing</h2><button id="openSub" class="small">~folder~Open file</button></div>
+    <label for="source" class="note">Paste SRT or plain WebVTT</label>
+    <textarea id="source" rows="6" dir="auto" spellcheck="false" placeholder="1&#10;00:00:00,500 --> 00:00:02,000&#10;Your first caption"></textarea>
+    <div class="bar"><button class="plain violet" id="demoSub">Use sample captions</button><button class="plain muted" id="clearSub">Clear</button></div>
+    <div class="field offset"><label for="shift">Time shift</label><div class="unit"><input id="shift" type="number" min="-3600000" max="3600000" value="0" step="1"><span>ms</span></div></div>
+    <div class="shiftButtons" role="group" aria-label="Adjust caption timing">
+     <button id="earlier" class="small">−100 ms</button><button id="zero" class="small">Reset shift</button><button id="later" class="small">+100 ms</button>
+    </div>
+    <p class="note">Negative moves captions earlier. Positive moves them later.</p>
+    <label class="option"><input type="checkbox" id="trim">Trim overlaps and clip to video bounds</label>
+    <p id="summary" role="status" class="note"></p>
+    <div id="fitBox" hidden><p class="note" id="fitHint"></p><button class="small" id="fit">Fit to video</button></div>
+    <div class="actions"><button id="srt" class="primary" disabled>~save~Save SRT</button><button id="vtt" disabled>Save VTT</button></div>
+   </section>
+   <section class="panel" id="cuePanel" hidden><div class="bar"><h2>Preview</h2><label class="option"><input id="issues" type="checkbox">Flagged only</label></div>
+    <div id="cueList"></div><button class="small" id="moreCues" hidden>Show more</button>
+   </section>
+  </div>
+  <div class="column" id="compress" hidden>
+   <section class="panel">
+    <h2>~compress~Export a smaller copy</h2>
+    <p class="note" id="encodeIntro">Choose a video to calculate the bitrate.</p>
+    <div class="field"><label for="goal">Target size</label><div class="unit"><input id="goal" value="6" min="0.01" max="500" inputmode="decimal" step="any" type="number"><span>MB</span></div></div>
+    <label class="field" for="edge">Longest edge<span class="select"><select id="edge"><option value="540">540 px</option><option value="960" selected>960 px</option><option value="1280">1280 px</option><option value="1920">1920 px</option></select>~chev~</span></label>
+    <div class="field"><label for="type">Output format</label><span class="select"><select id="type"></select>~chev~</span></div>
+    <p class="note" id="plan"></p>
+    <p class="tip">~info~<span>Keep this tab visible during recording. Export takes about as long as playback. File size is approximate.</span></p>
+    <div class="actions"><button id="start" class="primary" disabled>~compress~Start compression</button><button id="stop" hidden>Cancel</button></div>
+    <progress aria-label="Compression progress" id="progress" max="1" value="0" hidden></progress>
+    <p class="note" role="status" id="jobStatus"></p>
+    <div id="output" hidden><video id="preview" controls playsinline></video><p class="note" id="outDetail"></p><div id="outputNotes" role="status" hidden></div><a id="download" class="button primary" download>~save~Save copy</a></div>
+    <details id="cli" hidden><summary>Alternative MP4 export with FFmpeg</summary><p class="note">Use a computer with FFmpeg installed. Name the source input.mp4 and run this command in its folder. It preserves orientation and never overwrites a file.</p><code id="command"></code><button id="copy" class="small">~copy~Copy command</button></details>
+   </section>
+  </div>
+ </div>
+</main>
+<footer class="wrap"><span>~lock~Local processing</span><button class="plain muted" id="feedbackOpen">~chat~Give feedback</button><span>v1.2.0</span></footer>
+<dialog id="sharing" aria-labelledby="shareTitle">
+ <div class="bar"><h2 id="shareTitle">Share the demo</h2><button class="quiet icon" data-close="sharing" aria-label="Close sharing">~close~</button></div>
+ <div class="shareArt"><div><strong>Fix a subtitle overlap</strong><span>10-second sample</span></div></div>
+ <p>Anyone with this link can try the sample. Your files, captions and edits stay on this device.</p>
+ <label for="demoUrl" class="linkLabel">Public demo link</label>
+ <input type="text" readonly id="demoUrl" dir="ltr">
+ <div class="actions"><button class="primary" id="copyDemo">~copy~Copy link</button><button id="nativeShare" hidden>~share~Share</button></div>
+ <p class="note" id="shareStatus" role="status"></p>
+</dialog>
+<dialog id="feedback" aria-labelledby="feedbackTitle">
+ <div class="bar"><h2 id="feedbackTitle">Give feedback</h2><button class="quiet icon" data-close="feedback" aria-label="Close feedback">~close~</button></div>
+ <p>Choose a draft to open in GitHub. You can edit it before posting. A GitHub account is required to post.</p>
+ <p class="note">New issues are public. Leave out personal footage, captions and contact details. The draft includes only the tool name, version and prompts.</p>
+ <div class="actions"><a class="button primary" id="bug" target="_blank" rel="noopener noreferrer">Report a bug</a><a class="button" id="idea" target="_blank" rel="noopener noreferrer">Suggest a feature</a></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+ <div class="bar"><h2 id="helpTitle">Using the toolkit</h2><button class="quiet icon" id="close" aria-label="Close guide">~close~</button></div>
+ <div class="language" role="group" aria-label="Guide language"><button id="english" class="small" aria-pressed="true">English</button><button id="hindi" class="small" lang="hi" aria-pressed="false">हिन्दी</button></div>
+ <div id="enGuide">
+ <h3>Batch</h3><p>Pick several videos together. Choose a target for each clip, then adjust the time and size limits. Open a result to inspect audio or edit captions. A check uses track metadata where available and the playback duration otherwise.</p>
+ <h3>Video check</h3><p>Choose your target and adjust the values to match your own brief. The sample is a 10-second landscape WebM with one quiet passage. Try it, change the target and save a JSON report.</p>
+ <p>Aspect ratios allow 1% variation. Sizes are decimal MB. Set targets for your own workflow. Audio scans use a 24 kHz analysis copy to measure sample peak and RMS, and flag at least a second below −50 dBFS in quarter-second blocks. Listen before deciding to edit.</p>
+ <h3>Subtitles</h3><p>Open UTF-8 SRT or basic WebVTT. Advanced cue settings and notes need manual conversion. Adjust the offset and trim overlaps, then save a new file. Review long lines, more than two lines and reading speeds over 20 characters per second. Select a timed cue to seek in the video.</p>
+ <p><b>Fit to video</b> suggests the closest shift that keeps the full duration of every caption within the clip. If no single shift works, edit the source timings. Trimming may shorten individual captions separately.</p>
+ <h3>Compress</h3><p>The browser re-records playback at around 30 fps. Available formats depend on your device. Check the copy for picture, audio and sync before sharing it. The original stays untouched. Browser recordings can have uneven frame timing. Use the FFmpeg command for precise delivery requirements.</p>
+ <h3>Privacy</h3><p>The app works in memory. It makes no file uploads. Closing this page clears unsaved edits. A report includes technical details and timings but omits filenames and caption text.</p>
+ </div>
+ <div id="hiGuide" lang="hi" hidden>
+  <h3>एक साथ कई वीडियो</h3><p><b>Batch → Choose videos</b> से 12 तक वीडियो चुनें। हर वीडियो के लिए <b>Short / Reel</b> या <b>Long video</b> चुनें। <b>Edit limits</b> में समय और साइज़ बदलें। <b>Open clip</b> से आवाज़ जाँचें और <b>Save summary</b> से रिपोर्ट रखें।</p>
+  <h3>वीडियो की जाँच</h3><p>पहले <b>Try sample clip</b> से उदाहरण देखें या <b>Choose video</b> से अपनी फ़ाइल चुनें। <b>Short / Reel</b> या <b>Long video</b> चुनकर समय और फ़ाइल के आकार की सीमा बदलें। किसी जाँच को छोड़ने के लिए उसकी सीमा 0 रखें।</p>
+  <p><b>Audio levels</b> में दिखाए गए समय पर टैप करके धीमी आवाज़ वाला हिस्सा सुनें। कई बार कहानी में ख़ामोशी जानबूझकर रखी जाती है।</p>
+  <h3>सबटाइटल का समय</h3><p><b>Subtitles</b> में SRT या VTT फ़ाइल खोलें। लिखावट जल्दी दिख रही हो तो <b>+100 ms</b> और देर से दिख रही हो तो <b>−100 ms</b> दबाएँ। 1,000 मिलीसेकंड एक सेकंड के बराबर हैं।</p>
+  <p>दो पंक्तियाँ एक साथ दिखें तो <b>Trim overlaps</b> चुनें। अगर कोई पंक्ति वीडियो से बाहर जा रही हो, तो <b>Fit to video</b> आज़माएँ। फिर <b>Save SRT</b> से नई फ़ाइल सेव करें।</p>
+  <h3>फ़ाइल छोटी करें</h3><p><b>Compress</b> में आकार चुनें और <b>Start compression</b> दबाएँ। टैब खुला रखें। सेव करने से पहले आवाज़ और तस्वीर जाँच लें। आकार और फ़ॉर्मैट ब्राउज़र पर निर्भर हैं।</p>
+  <h3>गोपनीयता</h3><p>ऐप फ़ाइलें आपके डिवाइस पर ही जाँचता है। <b>Share demo</b> से सिर्फ़ उदाहरण का लिंक जाता है। <b>Give feedback</b> से भेजी गई GitHub रिपोर्ट सार्वजनिक होती है। उसमें अपनी निजी जानकारी न डालें।</p>
+ </div>
+ <section id="devicePanel" aria-labelledby="deviceTitle">
+  <h3 id="deviceTitle">Browser check</h3>
+  <p class="note" id="deviceIntro">Use the sample to test picture and sound decoding. Check available export options without opening your own video.</p>
+  <button id="deviceStart" class="small">~play~Check this browser</button>
+  <p id="deviceStatus" class="note" role="status"></p>
+  <div id="deviceResults"></div>
+  <button id="deviceSave" class="small" hidden>~save~Save test results</button>
+ </section>
+
+ <p class="note">Open source · MIT · Version 1.2.0</p>
+</dialog>
+<script id="engine">
+@@engine@@
+</script>
+<script id="public-links">
+@@links@@
+</script>
+<script>
+@@client@@
+@@batch@@
+</script>
+<script id="clip" type="application/octet-stream">@@sample@@</script>
+</body>
+</html>

@@ -296,10 +296,136 @@ test('feedback is a draft with controlled fields, even for unrecognized input',(
     assert.equal(url.pathname,'/Trijal-Rinayat/creator-video-toolkit/issues/new');
     assert.deepEqual([...url.searchParams.keys()],['title','body']);
     assert.ok(url.searchParams.get('title').startsWith(kind==='bug'?'[Bug]':'[Idea]'));
-    assert.match(url.searchParams.get('body'),/v1\.1\.0 · Subtitles/);
+    assert.match(url.searchParams.get('body'),/v1\.2\.0 · Subtitles/);
   }
   const secret='private-file-name.mp4';
   const unknown=decodeURIComponent(links.issue(secret,secret));
   assert.doesNotMatch(unknown,/private-file-name/);
   assert.match(unknown,/Toolkit/);
+});
+
+const sampleMeta={w:540,h:960,bytes:4500000,seconds:60};
+const trackInfo={beforeData:true,fragmented:false,tracks:[
+  {kind:'vide',codec:'avc1',fps:30,seconds:59},
+  {kind:'soun',codec:'mp4a',seconds:60}
+]};
+const checked=(meta=sampleMeta,info=null)=>k.inspectMedia(meta,info);
+const row=(media,profile='short',min=60,mb=6)=>({media,profile,min,mb});
+const one=(...args)=>k.batchReport([row(...args)]).items[0];
+
+test('a longer audio track cannot make a short picture pass',()=>{
+  const m=checked(sampleMeta,trackInfo);
+  assert.equal(m.seconds,59);
+  assert.equal(m.containerSeconds,60);
+  assert.equal(m.timing,'picture');
+  assert.equal(one(m).status,'review');
+  assert.match(one(m).notes.join(' '),/Add at least 1 s/);
+  assert.match(one(m).notes.join(' '),/Playback outlasts/);
+});
+test('a short container always constrains the usable range',()=>{
+  assert.equal(k.pictureSeconds(59.999,60.1),59.999);
+  assert.throws(()=>k.pictureSeconds(0,60));
+  for(const v of [0,-1,Infinity,undefined,NaN])assert.equal(k.pictureSeconds(60,v),60);
+});
+test('fragmented or missing tables use playback timing',()=>{
+  const m=checked(sampleMeta,{...trackInfo,fragmented:true});
+  assert.equal(m.seconds,60);
+  assert.equal(m.fastStart,null);
+  assert.equal(m.timing,'container');
+  assert.equal(checked().audio,'unknown');
+});
+test('MP4 track duration uses movie ticks, including version 1 headers',async()=>{
+  const u64=n=>{const b=Buffer.alloc(8);b.writeBigUInt64BE(BigInt(n));return b;};
+  for(const version of [0,1]){
+    const full=Buffer.from([version,0,0,0]),delta=version?16:8;
+    const mvhd=atom('mvhd',full,Buffer.alloc(delta),u32(1000));
+    const tkhd=atom('tkhd',full,Buffer.alloc(delta+8),version?u64(59000):u32(59000));
+    const blob=new Blob([atom('moov',mvhd,atom('trak',tkhd,atom('mdia',hdlr))),media]);
+    assert.equal((await k.mp4(blob)).tracks[0].seconds,59);
+  }
+});
+test('a leading empty edit cannot count as picture time',async()=>{
+  const mvhd=atom('mvhd',Buffer.alloc(12),u32(1000));
+  const tkhd=atom('tkhd',Buffer.alloc(20),u32(60000));
+  const empty=Buffer.concat([u32(1000),u32(0xffffffff),u32(65536)]);
+  const next=Buffer.concat([u32(59000),u32(0),u32(65536)]);
+  const edits=atom('edts',atom('elst',u32(0),u32(2),empty,next));
+  const blob=new Blob([atom('moov',mvhd,atom('trak',tkhd,edits,atom('mdia',hdlr))),media]);
+  assert.equal((await k.mp4(blob)).tracks[0].seconds,59);
+});
+test('track status distinguishes absent, unknown and present audio',()=>{
+  const videos={tracks:[{kind:'vide'}]};
+  assert.equal(checked(sampleMeta,videos).audio,'missing');
+  assert.equal(checked(sampleMeta,{...videos,incomplete:true}).audio,'unknown');
+  assert.equal(checked(sampleMeta,trackInfo).audio,'present');
+  assert.equal(one(checked(sampleMeta,videos)).status,'review');
+});
+test('orientation chooses editable defaults and leaves a square unclassified',()=>{
+  assert.equal(k.presetFor(sampleMeta),'short');
+  assert.equal(k.presetFor({w:960,h:540}),'wide');
+  assert.equal(k.presetFor({w:500,h:500}),'any');
+  assert.ok(Object.isFrozen(k.profiles.short));
+});
+test('batch never treats a clip without targets as passed',()=>{
+  const x=one(checked(),'any',0,0);
+  assert.equal(x.status,'no targets');assert.deepEqual(x.checks,[]);
+});
+test('a failed item never hides the clips after it',()=>{
+  const result=k.batchReport([row(checked()),{error:true},row(checked(sampleMeta,trackInfo)),{},row(checked())]);
+  assert.deepEqual(result.counts,{met:2,review:1,pending:1,unreadable:1});
+  assert.deepEqual(result.items.map(x=>x.id),[1,2,3,4,5]);
+});
+test('summary fields exclude local IDs, file names, footage, errors and captions',()=>{
+  const secret='private-2026-clip';
+  const entry={...row({...checked(),fileName:secret,path:secret}),file:{name:secret},text:secret,url:secret};
+  const output=JSON.stringify(k.batchReport([entry,{error:secret,file:secret}]));
+  assert.ok(!output.includes(secret));
+  assert.equal(JSON.parse(output).items.length,2);
+});
+test('an invalid limit cannot produce a pass',()=>{
+  for(const n of [-1,null,Infinity,NaN,'6'])assert.equal(one(checked(),'short',60,n).status,'invalid target');
+});
+test('adjusting a single row leaves other clip settings unchanged',()=>{
+  const a=checked({...sampleMeta,seconds:10});
+  const result=k.batchReport([row(a),row(a,'short',10,0)]);
+  assert.equal(result.items[0].status,'review');
+  assert.equal(result.items[1].status,'met');
+  assert.equal(k.profiles.short.min,60);
+});
+test('a one-byte size overrun stays visible after decimal rounding',()=>{
+  const c=one(checked({...sampleMeta,bytes:6000001}));
+  assert.equal(c.checks[2].actual,'6000001 bytes');
+  assert.match(c.notes[0],/kb\/s/);
+});
+test('an infeasible budget produces advice without aborting other results',()=>{
+  const c=one(checked(),'short',0,.01);
+  assert.match(c.notes[0],/Increase the size/);
+});
+test('a browser MP4 with VP9 and Opus receives a compatibility note',()=>{
+  const info={tracks:[{kind:'vide',codec:'vp09'},{kind:'soun',codec:'Opus'}]};
+  assert.match(k.recordingNotes(100,1,200,'mp4',info,true).join(),/vp09 \/ Opus/);
+  assert.deepEqual(k.recordingNotes(100,1,200,'mp4',trackInfo,true),[]);
+});
+test('recording advice distinguishes missing tracks and a deliberate silent export',()=>{
+  const info={tracks:[{kind:'vide',codec:'avc1'}]};
+  assert.match(k.recordingNotes(100,1,200,'mp4',info,true).join(),/audio track/);
+  assert.deepEqual(k.recordingNotes(100,1,200,'mp4',info,false),[]);
+  assert.match(k.recordingNotes(100,1,200,'mp4',null,true).join(),/Cannot verify/);
+});
+test('an oversized copy can also be larger than its original',()=>{
+  assert.equal(k.recordingNotes(1000001,1,900000,'webm',null,true).length,2);
+  assert.deepEqual(k.recordingNotes(1000000,1,1100000,'webm',null,true),[]);
+});
+test('null characters in pasted subtitles are rejected',()=>{
+  assert.throws(()=>k.parse(srt+'\0'),/null characters/);
+});
+test('batch feedback uses a controlled name and no filenames',()=>{
+  const url=new URL(links.issue('bug','batch'));
+  assert.match(url.searchParams.get('title'),/Batch check/);
+});
+test('app, feedback, CLI and report versions agree',()=>{
+  const version=run('--help').stdout.split('\n')[0].split(' ').at(-1);
+  assert.equal(k.batchReport([]).version,version);
+  assert.ok(html.includes('Version '+version));
+  assert.ok(new URL(links.issue('bug','check')).searchParams.get('body').includes('v'+version));
 });
