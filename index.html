@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101116">
 <meta name="description" content="Check video dimensions, size and audio, repair captions and compress a clip on your own device. An offline, open-source toolkit for creators.">
-<title>Creator Video Toolkit</title>
+<title>Creator Video Toolkit · Video checks and subtitle repair</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Creator Video Toolkit">
+<meta property="og:description" content="Find quiet gaps, fix subtitle timing and check your video locally. Try the 10-second example on your phone.">
+<meta property="og:image" content="https://trijal-rinayat.github.io/creator-video-toolkit/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Creator Video Toolkit with the sample sunset clip and the subtitle timeline">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -217,6 +225,61 @@ dialog p{color:#cacbd6;font-size:.96rem;margin-top:9px}
  .art{margin:-15px 0 2px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.headerActions,.language,.shiftButtons,.demoMessage{display:flex;align-items:center;gap:9px}
+.headerActions #guide{background:transparent;border-color:transparent}
+#shareOpen{color:#deceff;background:#2b233d;border-color:#554470}
+#shareOpen:hover{background:#3c3151}
+nav{margin-right:1%}
+.shiftButtons,.language{margin-top:13px}
+.shiftButtons button{flex:1;white-space:nowrap;padding-inline:4px}
+.language button{min-width:86px}
+.language button[aria-pressed=true]{color:#e3d7ff;background:#393051;border-color:#b69bff}
+.language button[lang=hi]{font-size:1rem}
+#hiGuide{line-height:1.7}
+#hiGuide p{font-size:1rem}
+#hiGuide b{color:#f1ebff}
+#fitBox,.demoMessage{background:#24202f;border:1px solid #493a66;border-radius:12px;padding:13px;margin-top:14px}
+#fitBox .note,.demoMessage .note{margin-top:0}
+#fit{margin-top:10px;background:#3d315a;border-color:#8268af;color:#efe9ff}
+.demoMessage{gap:13px;justify-content:space-between}
+.demoMessage strong{display:block;font-size:.99rem;margin-bottom:4px}
+#fixDemo{flex:none}
+#sampleNote:has(#sampleCheck[hidden]){margin:0}
+#shareStatus{min-height:22px;color:var(--mint)}
+#demoUrl{line-height:1.4;padding:10px;border-radius:9px;border:1px solid #464353;width:100%;background:#121319;color:#ece1ff;font-size:1rem}
+.linkLabel{display:block;font-size:.9rem;color:#bfc1d0;margin:19px 0 6px}
+.shareArt{position:relative;min-height:152px;border-radius:12px;margin:17px 0;background-size:cover;background-position:center 46%;display:flex;align-items:end;padding:18px}
+.shareArt strong,.shareArt span{display:block;text-shadow:0 1px 6px #080a1a}
+.shareArt strong{font-size:1.32rem;letter-spacing:-.03em}
+.shareArt span{font-size:.9rem;font-weight:600;color:#f2eaff}
+footer.wrap{gap:10px;padding-top:14px}
+footer .plain{font-size:.89rem;min-height:44px}
+@media(max-width:990px) and (min-width:851px){
+ .top .brand{font-size:1.06rem}nav{gap:15px;margin-right:0}nav a{font-size:.875rem}
+ .headerActions{gap:1px}.headerActions button{padding:8px}.headerActions #guide .i{display:none}
+}
+@media(max-width:560px){
+ .headerActions{gap:5px}
+ .headerActions .quiet{padding:6px;min-height:40px}
+ #shareOpen{padding:8px;min-width:40px}
+ #shareOpen .i{display:block}
+ #shareOpen span,.headerActions #guide .i{display:none}
+ .demoMessage{align-items:flex-start;flex-direction:column}
+ #fixDemo{width:100%;min-height:42px}
+ .shareArt{min-height:130px}
+ .shiftButtons{gap:5px}
+ .shiftButtons .small{font-size:.84rem;min-height:43px}
+ footer.wrap{gap:4px}
+}
+@media(max-width:375px){
+ #feedbackOpen .i,footer .i{display:none}
+ .headerActions{gap:2px}
+ .top .brand{font-size:.93rem;gap:3px}
+ .brand svg{width:25px}
+ .headerActions .quiet{font-size:.84rem;padding:4px}
+ #shareOpen{min-width:34px;padding:6px}
+ footer .plain{font-size:.79rem}
+}
 
 </style>
 </head>
@@ -245,6 +308,8 @@ dialog p{color:#cacbd6;font-size:.96rem;margin-top:9px}
 <symbol id="i-drive" viewBox="0 0 24 24"><path d='M3 13 6 5h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z M3 13h18M7 16.5h1m3 0h1'/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x='5' y='10' width='14' height='11' rx='2.5'/><path d='M8 10V7a4 4 0 1 1 8 0v3m-4 5v2'/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d='m6 9 6 6 6-6'/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx='18' cy='5' r='3'/><circle cx='5' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='m8 11 7-4M8 13l7 4'/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d='M7 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 4zM7 9h10m-10 4h6'/></symbol>
 </defs></svg>
 <header><div class="wrap top">
  <a class="brand" href="#check" aria-label="Creator Video Toolkit home">
@@ -255,7 +320,7 @@ dialog p{color:#cacbd6;font-size:.96rem;margin-top:9px}
   <a href="#subtitles"><svg class="i" aria-hidden="true"><use href="#i-sub"/></svg>Subtitles</a>
   <a href="#compress"><svg class="i" aria-hidden="true"><use href="#i-compress"/></svg>Compress</a>
  </nav>
- <button class="quiet" id="guide"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg>Guide</button>
+ <div class="headerActions"><button class="quiet" id="guide"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg>Guide</button><button class="quiet" id="shareOpen" aria-label="Share demo" title="Share demo"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>Share demo</span></button></div>
 </div></header>
 <main class="wrap">
  <div class="intro">
@@ -282,7 +347,13 @@ dialog p{color:#cacbd6;font-size:.96rem;margin-top:9px}
       <div class="screen"><video id="player" controls playsinline preload="metadata"></video><div id="overlay" hidden></div></div>
       <div class="bar"><span id="stats" class="note"></span><button id="replace" class="plain violet"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Change video</button></div>
       <p class="note" id="more" hidden></p>
-      <p class="note" id="sampleNote" hidden>Sample clip with a quiet section and an overlapping caption.</p>
+      <div id="sampleNote" hidden>
+       <p class="note" id="sampleCheck">This sample has a quiet passage and two overlapping captions.</p>
+       <div class="demoMessage" id="demoLesson" hidden>
+        <div><strong id="lessonTitle">Two captions overlap</strong><p class="note" id="lessonHint"></p></div>
+        <button id="fixDemo" class="small primary">Fix overlap</button>
+       </div>
+      </div>
     </section>
     <section class="panel" id="levels" hidden>
      <div class="bar"><h2><svg class="i" aria-hidden="true"><use href="#i-audio"/></svg>Audio levels</h2><button class="small" id="scan">Scan audio</button></div>
@@ -317,10 +388,14 @@ dialog p{color:#cacbd6;font-size:.96rem;margin-top:9px}
     <label for="source" class="note">Paste SRT or plain WebVTT</label>
     <textarea id="source" rows="6" maxlength="1000001" spellcheck="false" placeholder="1&#10;00:00:00,500 --> 00:00:02,000&#10;Your first caption"></textarea>
     <div class="bar"><button class="plain violet" id="demoSub">Use sample captions</button><button class="plain muted" id="clearSub">Clear</button></div>
-    <div class="field offset"><label for="shift">Time shift</label><div class="unit"><input id="shift" inputmode="text" type="number" min="-3600000" max="3600000" value="0" step="1"><span>ms</span></div></div>
-    <p class="note">Positive moves captions later. Use −500 for half a second earlier.</p>
+    <div class="field offset"><label for="shift">Time shift</label><div class="unit"><input id="shift" type="number" min="-3600000" max="3600000" value="0" step="1"><span>ms</span></div></div>
+    <div class="shiftButtons" role="group" aria-label="Adjust caption timing">
+     <button id="earlier" class="small">−100 ms</button><button id="zero" class="small">Reset shift</button><button id="later" class="small">+100 ms</button>
+    </div>
+    <p class="note">Negative moves captions earlier. Positive moves them later.</p>
     <label class="option"><input type="checkbox" id="trim">Trim overlaps and clip to video bounds</label>
     <p id="summary" role="status" class="note"></p>
+    <div id="fitBox" hidden><p class="note" id="fitHint"></p><button class="small" id="fit">Fit to video</button></div>
     <div class="actions"><button id="srt" class="primary" disabled><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Save SRT</button><button id="vtt" disabled>Save VTT</button></div>
    </section>
    <section class="panel" id="cuePanel" hidden><div class="bar"><h2>Preview</h2><label class="option"><input id="issues" type="checkbox">Flagged only</label></div>
@@ -345,15 +420,42 @@ dialog p{color:#cacbd6;font-size:.96rem;margin-top:9px}
   </div>
  </div>
 </main>
-<footer class="wrap"><span><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Local processing</span><span>Creator Video Toolkit <span class="sep">·</span> v1.0.0</span></footer>
+<footer class="wrap"><span><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Local processing</span><button class="plain muted" id="feedbackOpen"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Give feedback</button><span>v1.1.0</span></footer>
+<dialog id="sharing" aria-labelledby="shareTitle">
+ <div class="bar"><h2 id="shareTitle">Share the demo</h2><button class="quiet icon" data-close="sharing" aria-label="Close sharing"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <div class="shareArt"><div><strong>Fix a subtitle overlap</strong><span>10-second sample</span></div></div>
+ <p>Anyone with this link can try the sample. Your files, captions and edits stay on this device.</p>
+ <label for="demoUrl" class="linkLabel">Public demo link</label>
+ <input type="text" readonly id="demoUrl" dir="ltr">
+ <div class="actions"><button class="primary" id="copyDemo"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy link</button><button id="nativeShare" hidden><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Share</button></div>
+ <p class="note" id="shareStatus" role="status"></p>
+</dialog>
+<dialog id="feedback" aria-labelledby="feedbackTitle">
+ <div class="bar"><h2 id="feedbackTitle">Give feedback</h2><button class="quiet icon" data-close="feedback" aria-label="Close feedback"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <p>Choose a draft to open in GitHub. You can edit it before posting. A GitHub account is required to post.</p>
+ <p class="note">New issues are public. Leave out personal footage, captions and contact details. The draft includes only the tool name, version and prompts.</p>
+ <div class="actions"><a class="button primary" id="bug" target="_blank" rel="noopener noreferrer">Report a bug</a><a class="button" id="idea" target="_blank" rel="noopener noreferrer">Suggest a feature</a></div>
+</dialog>
 <dialog id="help" aria-labelledby="helpTitle">
  <div class="bar"><h2 id="helpTitle">Using the toolkit</h2><button class="quiet icon" id="close" aria-label="Close guide"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <div class="language" role="group" aria-label="Guide language"><button id="english" class="small" aria-pressed="true">English</button><button id="hindi" class="small" lang="hi" aria-pressed="false">हिन्दी</button></div>
+ <div id="enGuide">
  <h3>Video check</h3><p>Choose your target and adjust the values to match your own brief. The sample is a 10-second landscape WebM with one quiet passage. Try it, change the target and save a JSON report.</p>
  <p>Aspect ratios allow 1% variation. Sizes are decimal MB. Set targets for your own workflow. Audio scans use a 24 kHz analysis copy to measure sample peak and RMS, and flag at least a second below −50 dBFS in quarter-second blocks. Listen before deciding to edit.</p>
  <h3>Subtitles</h3><p>Open UTF-8 SRT or basic WebVTT. Advanced cue settings and notes need manual conversion. Adjust the offset and trim overlaps, then save a new file. Review long lines, more than two lines and reading speeds over 20 characters per second. Select a timed cue to seek in the video.</p>
+ <p><b>Fit to video</b> suggests the closest shift that keeps the full duration of every caption within the clip. If no single shift works, edit the source timings. Trimming may shorten individual captions separately.</p>
  <h3>Compress</h3><p>The browser re-records playback at around 30 fps. Available formats depend on your device. Check the copy for picture, audio and sync before sharing it. The original stays untouched. Browser recordings can have uneven frame timing. Use the FFmpeg command for precise delivery requirements.</p>
  <h3>Privacy</h3><p>The app works in memory. It makes no file uploads. Closing this page clears unsaved edits. A report includes technical details and timings but omits filenames and caption text.</p>
- <p class="note">Open source · MIT · Version 1.0.0</p>
+ </div>
+ <div id="hiGuide" lang="hi" hidden>
+  <h3>वीडियो की जाँच</h3><p>पहले <b>Try sample clip</b> से उदाहरण देखें या <b>Choose video</b> से अपनी फ़ाइल चुनें। <b>Short / Reel</b> या <b>Long video</b> चुनकर समय और फ़ाइल के आकार की सीमा बदलें। किसी जाँच को छोड़ने के लिए उसकी सीमा 0 रखें।</p>
+  <p><b>Audio levels</b> में दिखाए गए समय पर टैप करके धीमी आवाज़ वाला हिस्सा सुनें। कई बार कहानी में ख़ामोशी जानबूझकर रखी जाती है।</p>
+  <h3>सबटाइटल का समय</h3><p><b>Subtitles</b> में SRT या VTT फ़ाइल खोलें। लिखावट जल्दी दिख रही हो तो <b>+100 ms</b> और देर से दिख रही हो तो <b>−100 ms</b> दबाएँ। 1,000 मिलीसेकंड एक सेकंड के बराबर हैं।</p>
+  <p>दो पंक्तियाँ एक साथ दिखें तो <b>Trim overlaps</b> चुनें। अगर कोई पंक्ति वीडियो से बाहर जा रही हो, तो <b>Fit to video</b> आज़माएँ। फिर <b>Save SRT</b> से नई फ़ाइल सेव करें।</p>
+  <h3>फ़ाइल छोटी करें</h3><p><b>Compress</b> में आकार चुनें और <b>Start compression</b> दबाएँ। टैब खुला रखें। सेव करने से पहले आवाज़ और तस्वीर जाँच लें। आकार और फ़ॉर्मैट ब्राउज़र पर निर्भर हैं।</p>
+  <h3>गोपनीयता</h3><p>ऐप फ़ाइलें आपके डिवाइस पर ही जाँचता है। <b>Share demo</b> से सिर्फ़ उदाहरण का लिंक जाता है। <b>Give feedback</b> से भेजी गई GitHub रिपोर्ट सार्वजनिक होती है। उसमें अपनी निजी जानकारी न डालें।</p>
+ </div>
+ <p class="note">Open source · MIT · Version 1.1.0</p>
 </dialog>
 <script id="engine">
 /* Creator Video Toolkit | MIT | also exercised by toolkit.test.mjs
@@ -399,15 +501,29 @@ const Kit = (() => {
   }
   const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, {granularity:'grapheme'}) : null;
   const length = s => segmenter ? Array.from(segmenter.segment(s)).length : Array.from(s).length;
+  function checkOffset(offset) {
+    if (!Number.isSafeInteger(offset) || Math.abs(offset) > 3600000) throw Error('Use a whole number of milliseconds within one hour.');
+  }
+  // Intersect every cue's legal offsets. The first/last cue alone can miss a nested cue.
+  function fitShift(cues, requested, limit) {
+    checkOffset(requested);
+    if (!cues.length || !Number.isSafeInteger(limit) || limit <= 0) return null;
+    let low = -3600000, high = 3600000;
+    for (const c of cues) {
+      low = Math.max(low, -c.start);
+      high = Math.min(high, limit - c.end);
+    }
+    return low <= high ? (clamp(requested, low, high) || 0) : null;
+  }
   // Rebuild from the source on every change. Never drop cues to fit a time window.
   function retime(original, offset = 0, trim = false, limit = 0) {
-    if (!Number.isSafeInteger(offset) || Math.abs(offset) > 3600000) throw Error('Use a whole number of milliseconds within one hour.');
+    checkOffset(offset);
     let changed = 0;
     const cues = original.map(c => ({...c, start:c.start + offset, end:c.end + offset}));
     for (let i = 1; i < cues.length; i++) {
       if (cues[i].start < cues[i-1].start) throw Error('Cue ' + cues[i].id + ' starts out of order. Correct the original timing first.');
     }
-    let canSave = true;
+    const blockers = [];
     const items = cues.map((c, i) => {
       const next = cues[i+1], issues = [];
       let end = c.end, start = c.start;
@@ -419,9 +535,18 @@ const Kit = (() => {
           c.end = end; c.start = start; changed++;
         }
       }
-      if (c.start < 0) { issues.push('Before zero'); canSave = false; }
-      if (next && c.end > next.start) issues.push('Overlap with #' + next.id);
-      if (limit && c.end > limit) issues.push('Past video end');
+      if (c.start < 0) {
+        issues.push('Before zero');
+        blockers.push('Cue #' + c.id + ' starts before zero. Adjust the shift or timing.');
+      }
+      if (next && c.end > next.start) {
+        issues.push('Overlap with #' + next.id);
+        if (trim) blockers.push('Cues #' + c.id + ' and #' + next.id + ' need separate start times.');
+      }
+      if (limit && c.end > limit) {
+        issues.push('Past video end');
+        if (trim) blockers.push('Cue #' + c.id + ' cannot fit. Adjust the shift or timing before saving.');
+      }
       const lines = c.text.replace(/<\/?(?:b|i|u)>/gi, '').split('\n'), sizes = lines.map(length);
       const cps = sizes.reduce((a,b) => a+b, 0) * 1000 / (c.end - c.start);
       if (lines.length > 2) issues.push('Over 2 lines');
@@ -429,7 +554,7 @@ const Kit = (() => {
       if (cps > 20) issues.push(Math.ceil(cps) + ' chars/s');
       return {...c, issues};
     });
-    return {items, changed, canSave:canSave && items.length > 0, flagged:items.filter(x=>x.issues.length).length};
+    return {items, changed, blockers, canSave:!blockers.length && items.length > 0, flagged:items.filter(x=>x.issues.length).length};
   }
   function serialize(cues, vtt) {
     return (vtt ? 'WEBVTT\n\n' : '') + cues.map((c,i) =>
@@ -543,7 +668,29 @@ const Kit = (() => {
     }
     return null;
   }
-  return { format, millis, parse, retime, serialize, report, audio, budget, dims, mp4 };
+  return { format, millis, parse, fitShift, retime, serialize, report, audio, budget, dims, mp4 };
+})();
+
+</script>
+<script id="public-links">
+// The two outward-facing actions deliberately ignore file names, captions,
+// issue text, the current page URL and account details. No network request
+// is made by this module. A user must explicitly open a GitHub draft.
+const PublicLinks = (() => {
+  const demo = 'https://trijal-rinayat.github.io/creator-video-toolkit/?demo=1';
+  const tools = new Map([['check','Video check'],['subtitles','Subtitles'],['compress','Compress']]);
+  function issue(kind, mode) {
+    const area = tools.get(mode) || 'Toolkit';
+    const bug = kind === 'bug';
+    const title = (bug ? '[Bug] ' : '[Idea] ') + area + ' — ';
+    const prompt = bug
+      ? '### Steps to reproduce\n1. \n2. \n\n### Expected result\n\n### Actual result\n\n### Browser and device type\n'
+      : '### What are you trying to do?\n\n### What would help?\n\n### How would you know it works?\n';
+    const body = '<!-- Public issue. Please omit private footage, captions, email and contact details. -->\n' +
+      'Creator Video Toolkit v1.1.0 · ' + area + '\n\n' + prompt;
+    return 'https://github.com/Trijal-Rinayat/creator-video-toolkit/issues/new?' + new URLSearchParams({title,body}).toString();
+  }
+  return Object.freeze({demo,issue});
 })();
 
 </script>
@@ -560,6 +707,7 @@ const make = (tag, label, cls = '') => {
   return e;
 };
 const v = $('player'), preview = $('preview');
+const sharedDemo = new URLSearchParams(location.search).get('demo')==='1';
 const profiles = {
   short:{name:'Short / Reel', ratio:9/16, aspect:'9:16', min:60, mb:6},
   wide: {name:'Long video', ratio:16/9, aspect:'16:9', min:480, mb:50},
@@ -579,7 +727,7 @@ function save(data, name, type) {
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 function view() {
-  const name = location.hash.slice(1);
+  const name = location.hash.slice(1) || (sharedDemo?'subtitles':'check');
   mode = ['check','subtitles','compress'].includes(name) ? name : 'check';
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+mode) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
@@ -597,6 +745,41 @@ function view() {
 addEventListener('hashchange',()=>{view(); window.scrollTo(0,0);});
 on('guide',()=>$('help').showModal());
 on('close',()=>$('help').close());
+for (const id of ['english','hindi']) on(id,()=>{
+  const hindi=id==='hindi';
+  display('enGuide',!hindi);display('hiGuide',hindi);
+  text('helpTitle',hindi?'ऐप कैसे इस्तेमाल करें':'Using the toolkit');
+  $('english').setAttribute('aria-pressed',String(!hindi));
+  $('hindi').setAttribute('aria-pressed',String(hindi));
+});
+for (const b of document.querySelectorAll('[data-close]')) b.onclick=()=>$(b.dataset.close).close();
+on('shareOpen',()=>{
+  $('demoUrl').value=PublicLinks.demo;
+  display('nativeShare',typeof navigator.share==='function');
+  text('shareStatus','');
+  $('sharing').showModal();
+});
+on('copyDemo',async()=>{
+  try {
+    await navigator.clipboard.writeText(PublicLinks.demo);
+    text('shareStatus','Demo link copied.');
+  } catch {
+    $('demoUrl').focus();$('demoUrl').select();
+    text('shareStatus','Use Copy on the selected link.');
+  }
+});
+on('nativeShare',async()=>{
+  try {
+    await navigator.share({title:'Creator Video Toolkit',text:'Try fixing the subtitle overlap in this 10-second example.',url:PublicLinks.demo});
+  } catch(e) {
+    if(e.name!=='AbortError') text('shareStatus','Use Copy link on this device.');
+  }
+});
+on('feedbackOpen',()=>{
+  $('bug').href=PublicLinks.issue('bug',mode);
+  $('idea').href=PublicLinks.issue('idea',mode);
+  $('feedback').showModal();
+});
 $('help').addEventListener('click',e=>{if(e.target===$('help') && !e.target.matches(':hover')) $('help').close();});
 on('goSub',()=>{location.hash='subtitles';});
 for (const id of ['browse','linkVideo','replace']) on(id,()=>$('pick').click());
@@ -622,7 +805,10 @@ function unload() {
   v.removeAttribute('src'); v.removeAttribute('poster'); v.load();
   if(sourceURL) URL.revokeObjectURL(sourceURL);
   sourceURL=''; file=null; meta=null; info=null; sound=null; scanning=false;
-  if(previousText!==null && $('source').value===sampleText) $('source').value=previousText;
+  if(previousText!==null && $('source').value===sampleText) {
+    $('source').value=previousText;
+    $('shift').value=0; $('trim').checked=false; $('issues').checked=false;
+  }
   previousText=null; $('scan').disabled=false;
   display('scan',true);text('stats','');text('more','');text('scanMsg','');
   display('more',false);display('sampleNote',false);display('analysis',false);
@@ -640,7 +826,8 @@ function loadFile(f, demo=false) {
   sourceURL=URL.createObjectURL(f);
   if(demo) {
     v.poster=$('land').src;
-    if(!$('source').value.trim()) { previousText=$('source').value; $('source').value=sampleText; }
+    if(!$('source').value.trim()) { previousText=$('source').value; $('source').value=sampleText;
+      $('shift').value=0; $('trim').checked=false; $('issues').checked=false; }
     display('sampleNote',previousText!==null);
   }
   view();
@@ -717,7 +904,7 @@ function results() {
 }
 on('saveReport',()=>{
   if(!meta) return;
-  const report = {version:'1.0.0',media:meta,container:info,target:target(),checks:Kit.report(meta,target()),
+  const report = {version:'1.1.0',media:meta,container:info,target:target(),checks:Kit.report(meta,target()),
     audio:sound?{samplePeakDbfs:sound.peak,rmsDbfs:sound.rms,silentValue:null,quietRangesSeconds:sound.gaps,decodedChannels:sound.channels}:null,
     audioStatus:$('scanMsg').textContent,
     subtitles:captions?.items.length?{cueCount:captions.items.length,adjustments:captions.changed,offsetMs:Number($('shift').value),
@@ -789,20 +976,50 @@ on('clearSub',()=>replaceText(''));
 let timer;
 $('source').oninput=()=>{
   previousText=null; display('sampleNote',false); $('srt').disabled=$('vtt').disabled=true;
+  display('fitBox',false);
   clearTimeout(timer);timer=setTimeout(updateSub,180);
 };
 for (const id of ['shift','trim']) $(id).oninput=updateSub;
+for (const [id,delta] of [['earlier',-100],['later',100],['zero',0]]) on(id,()=>{
+  const next=delta ? (Number($('shift').value)||0)+delta : 0;
+  $('shift').value=Math.max(-3600000,Math.min(3600000,next));updateSub();
+});
+let suggested=null;
+on('fit',()=>{
+  if(suggested===null) return;
+  $('shift').value=suggested;updateSub();
+});
+on('fixDemo',()=>{
+  $('trim').checked=!$('trim').checked;
+  updateSub();
+});
 $('issues').onchange=()=>{shown=40;drawCues();};
 on('moreCues',()=>{shown+=40;drawCues();});
 function updateSub() {
-  shown=40;captions=null;
+  shown=40;captions=null;suggested=null;
+  display('fitBox',false);display('demoLesson',false);
+  display('sampleCheck',mode!=='subtitles');
   try{
     const cues=Kit.parse($('source').value);
     if($('shift').value==='' || !$('shift').validity.valid) throw Error('Enter a whole number of milliseconds.');
-    captions=Kit.retime(cues,Number($('shift').value),$('trim').checked,meta?Math.round(meta.seconds*1000):0);
-    const {items,flagged,changed,canSave}=captions;
-    const msg=items.length?items.length+' cues · '+flagged+' flagged · '+changed+' trimmed'+(!canSave?' · Fix negative times before saving.':''):'Add captions to check their timing.';
+    const offset=Number($('shift').value),limit=meta?Math.round(meta.seconds*1000):0;
+    captions=Kit.retime(cues,offset,$('trim').checked,limit);
+    const {items,flagged,changed,blockers}=captions;
+    const msg=items.length?items.length+' cues · '+flagged+' flagged · '+changed+' trimmed'+(blockers.length?' · '+blockers[0]:''):'Add captions to check their timing.';
     text('summary',msg);$('summary').className='note '+(flagged?'review':items.length?'good':'');
+    if(limit && cues.length && cues.some(c=>c.start+offset<0 || c.end+offset>limit)){
+      suggested=Kit.fitShift(cues,offset,limit);
+      display('fitBox',true);display('fit',suggested!==null);
+      text('fitHint',suggested===null?'No single shift fits every full caption. Review the source times.':
+        'The nearest shift that fits every full caption is '+(suggested>0?'+':'')+suggested+' ms.');
+    }
+    if(previousText!==null && mode==='subtitles' && offset===0 && $('source').value===sampleText){
+      const fixed=$('trim').checked;
+      display('demoLesson',true);
+      text('lessonTitle',fixed?'Overlap fixed':'Two captions overlap by 450 ms');
+      text('lessonHint',fixed?'The first line now ends at 2.550 s. Both lines are intact.':'Line 2 starts at 2.550 s. Line 1 ends at 3 s.');
+      text('fixDemo',fixed?'Undo fix':'Fix overlap');
+    }
   }catch(e){text('summary',e.message);$('summary').className='note review';}
   $('srt').disabled=$('vtt').disabled=!captions?.canSave;
   display('cuePanel',!!captions?.items.length);
@@ -1011,7 +1228,11 @@ on('start',async()=>{
     await media.play();
   }catch{if(job===task)abort('Your browser couldn’t start this encoder. Try another format or the FFmpeg command.');}
 });
+document.querySelector('.shareArt').style.backgroundImage='linear-gradient(90deg, #130e2fc9, #1a094411),url("'+$('land').src+'")';
 view();
+if(sharedDemo) addEventListener('DOMContentLoaded',()=>{
+  if(!file && !$('source').value.trim()) $('demo').click();
+},{once:true});
 
 
 </script>

@@ -197,3 +197,109 @@ test('CLI usage can be printed without FFmpeg',()=>{
   assert.equal(res.status,0);assert.match(res.stdout,/--audio/);
 });
 
+
+test('trim blocks a whole cue starting at or beyond the end without dropping it',()=>{
+  for(const limit of [2550,2549]) {
+    const fixed=k.retime(cues,0,true,limit);
+    assert.equal(fixed.canSave,false);
+    assert.equal(fixed.items.length,cues.length);
+    assert.match(fixed.blockers[0],/Cue #2 cannot fit/);
+    assert.equal(fixed.items[1].text,cues[1].text);
+  }
+});
+test('a warning about the video end alone allows an intentional untrimmed export',()=>{
+  const report=k.retime(cues,0,false,2500);
+  assert.equal(report.canSave,true);
+  assert.deepEqual(report.blockers,[]);
+  assert.ok(report.items[1].issues.includes('Past video end'));
+});
+test('coincident start times need a decision before trimming',()=>{
+  const tied=[cues[0],{...cues[1],start:cues[0].start}];
+  assert.equal(k.retime(tied).canSave,true);
+  const fixed=k.retime(tied,0,true);
+  assert.equal(fixed.canSave,false);
+  assert.match(fixed.blockers[0],/separate start/);
+  assert.equal(fixed.items[0].end,cues[0].end);
+});
+test('fit chooses the nearest legal offset at both ends, including exact bounds',()=>{
+  assert.equal(k.fitShift(cues,2500,5000),1000);
+  assert.equal(k.fitShift(cues,-4000,5000),-300);
+  assert.equal(k.fitShift(cues,425,5000),425);
+  assert.equal(k.fitShift(cues,10,4000),0);
+  assert.equal(k.fitShift(cues,0,3700),-300);
+  assert.equal(k.fitShift(cues,-1,3900),-100);
+});
+test('fit is unavailable if a full cue or the whole span cannot fit',()=>{
+  assert.equal(k.fitShift(cues,0,3699),null);
+  assert.equal(k.fitShift([],0,5000),null);
+  assert.equal(k.fitShift(cues,0,0),null);
+  assert.equal(k.fitShift([{start:4000000,end:4000050}],0,50),null);
+  for(const n of [Infinity,NaN,3600001,0.2])assert.throws(()=>k.fitShift(cues,n,4000));
+});
+test('fit inspects nested cues even when the final cue finishes earlier',()=>{
+  const nested=[{...cues[0],end:5000},cues[1]];
+  assert.equal(k.fitShift(nested,2500,5050),50);
+  assert.equal(k.fitShift(nested,0,4600),null);
+});
+test('a fitted shift preserves text, order, duration and relative timing before trim',()=>{
+  for(const n of [-600,0,1550]){
+    const ms=k.fitShift(cues,n,4500);
+    const result=k.retime(cues,ms,false,4500);
+    assert.ok(result.canSave);
+    assert.deepEqual(result.items.map(({start,end,text})=>[start-ms,end-ms,text]),
+      cues.map(c=>[c.start,c.end,c.text]));
+    assert.ok(result.items.every(c=>c.start>=0&&c.end<=4500));
+  }
+});
+test('embedded demo with a 2500 ms delay is recoverable with fit and trim',()=>{
+  const raw=html.match(/const sampleText = '([^']+)';/)[1];
+  const sample=k.parse(raw.replaceAll('\\n','\n'));
+  assert.equal(sample[0].end-sample[1].start,450);
+  const broken=k.retime(sample,2500,true,10008);
+  assert.equal(broken.canSave,false);
+  assert.match(broken.blockers[0],/Cue #4/);
+  const ms=k.fitShift(sample,2500,10008);
+  assert.equal(ms,58);
+  const fixed=k.retime(sample,ms,true,10008);
+  assert.equal(fixed.items.at(-1).end,10008);
+  assert.equal(fixed.flagged,0);
+  assert.equal(fixed.changed,1);
+  assert.equal(fixed.canSave,true);
+  assert.deepEqual(k.parse(k.serialize(fixed.items,true)).map(c=>c.text),sample.map(c=>c.text));
+});
+test('CLI fit needs both a video and captions',()=>{
+  for(const [key,other] of [['--subs','--video'],['--video','--subs']]){
+    const result=run(key,'unused','--fit');
+    assert.equal(result.status,2);
+    assert.ok(result.stderr.includes('--fit needs '+other));
+  }
+});
+test('CLI avoids writing invalid output when a trim is impossible',async t=>{
+  const {input,out}=await fixture(t);
+  const result=run('--subs',input,'--shift','-4000','--trim','--out',out);
+  assert.equal(result.status,2);
+  assert.match(result.stderr,/before zero/);
+  await assert.rejects(readFile(out),{code:'ENOENT'});
+  assert.equal(await readFile(input,'utf8'),srt);
+});
+
+const publicScript=html.match(/<script id="public-links">([\s\S]*?)<\/script>/)[1];
+const {default: links}=await import('data:text/javascript;base64,'+Buffer.from(publicScript+'\nexport default PublicLinks;').toString('base64'));
+test('share URL always opens the public sample with no personal query parameters',()=>{
+  assert.equal(links.demo,'https://trijal-rinayat.github.io/creator-video-toolkit/?demo=1');
+  assert.ok(Object.isFrozen(links));
+});
+test('feedback is a draft with controlled fields, even for unrecognized input',()=>{
+  for(const kind of ['bug','idea']){
+    const url=new URL(links.issue(kind,'subtitles'));
+    assert.equal(url.origin,'https://github.com');
+    assert.equal(url.pathname,'/Trijal-Rinayat/creator-video-toolkit/issues/new');
+    assert.deepEqual([...url.searchParams.keys()],['title','body']);
+    assert.ok(url.searchParams.get('title').startsWith(kind==='bug'?'[Bug]':'[Idea]'));
+    assert.match(url.searchParams.get('body'),/v1\.1\.0 · Subtitles/);
+  }
+  const secret='private-file-name.mp4';
+  const unknown=decodeURIComponent(links.issue(secret,secret));
+  assert.doesNotMatch(unknown,/private-file-name/);
+  assert.match(unknown,/Toolkit/);
+});

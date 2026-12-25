@@ -11,13 +11,14 @@ if (!source) throw Error('Keep the original index.html alongside check.mjs.');
 const {default: engine} = await import('data:text/javascript;base64,' + Buffer.from(source+'\nexport default Kit;').toString('base64'));
 export const kit = engine;
 
-const help = 'Creator Video Toolkit 1.0.0\n\n'
+const help = 'Creator Video Toolkit 1.1.0\n\n'
   + 'node check.mjs [--video clip.mp4] [--subs captions.srt] [options]\n\n'
   + '  --profile short|wide|any   Start with a preset (default any)\n'
   + '  --min SECONDS              Minimum duration, 0 disables\n'
   + '  --mb MEGABYTES             Decimal maximum size, 0 disables\n'
   + '  --audio                    Measure levels and flag quiet ranges\n'
   + '  --shift MILLISECONDS       Change cue times in the report or copy\n'
+  + '  --fit                      Choose the nearest full-length shift within the video\n'
   + '  --trim                     Shorten overlaps and trim to video bounds\n'
   + '  --out NEW.srt|NEW.vtt      Write a new subtitle file without overwriting\n'
   + '  --help                     Show this guide\n\n'
@@ -32,7 +33,7 @@ function argumentsFor(argv){
   const options=Object.create(null);
   for(let i=0;i<argv.length;i++){
     const key=argv[i];
-    if(['--audio','--trim'].includes(key)) options[key]=true;
+    if(['--audio','--trim','--fit'].includes(key)) options[key]=true;
     else if(['--video','--subs','--profile','--shift','--mb','--min','--out'].includes(key)){
       const value=argv[++i];
       if(!value || value.startsWith('--'))throw Error('Missing value for '+key);
@@ -40,10 +41,10 @@ function argumentsFor(argv){
     }else throw Error('Unknown option. Use --help for usage.');
   }
   if(!options['--subs'] && !options['--video']) throw Error('Provide --subs or --video.');
-  for (const key of ['--audio','--profile','--min','--mb']) {
+  for (const key of ['--audio','--profile','--min','--mb','--fit']) {
     if(options[key] && !options['--video'])throw Error(key+' needs --video.');
   }
-  for (const key of ['--out','--shift','--trim']) {
+  for (const key of ['--out','--shift','--trim','--fit']) {
     if(options[key] && !options['--subs'])throw Error(key+' needs --subs.');
   }
   return options;
@@ -102,14 +103,17 @@ async function checkCaptions(path, options, result){
   const text=new TextDecoder('utf-8',{fatal:true}).decode(await readFile(path));
   const cues=kit.parse(text);
   if(!cues.length||text.includes('\0'))throw Error('Expected UTF-8 subtitle cues.');
-  const offset=Number(options['--shift']||0);
-  const fixed=kit.retime(cues,offset,Boolean(options['--trim']),Math.round((result.media?.seconds||0)*1000));
+  const requested=Number(options['--shift']||0);
+  const limit=Math.round((result.media?.seconds||0)*1000);
+  const offset=options['--fit']?kit.fitShift(cues,requested,limit):requested;
+  if(offset===null)throw Error('No single shift can fit all captions. Edit the source times.');
+  const fixed=kit.retime(cues,offset,Boolean(options['--trim']),limit);
   const flags=fixed.items.filter(c=>c.issues.length).map(c=>({cue:c.id,startMs:c.start,endMs:c.end,issues:c.issues}));
-  result.subtitles={count:cues.length,offsetMs:offset,trimmed:fixed.changed,flags};
+  result.subtitles={count:cues.length,requestedMs:requested,offsetMs:offset,trimmed:fixed.changed,canSave:fixed.canSave,flags};
   result.review+=fixed.flagged;
   const out=options['--out'];
   if(out) {
-    if(!fixed.canSave)throw Error('Resolve negative cue times before exporting.');
+    if(!fixed.canSave)throw Error(fixed.blockers[0]);
     const ext=extname(out).toLowerCase();
     if(!['.srt','.vtt'].includes(ext))throw Error('Output must end in .srt or .vtt.');
     await writeFile(out,kit.serialize(fixed.items,ext==='.vtt'),{flag:'wx'});
@@ -118,7 +122,7 @@ async function checkCaptions(path, options, result){
 async function main(argv) {
   if(argv.includes('--help')){console.log(help);return;}
   const opts=argumentsFor(argv);
-  const result={version:'1.0.0',review:0};
+  const result={version:'1.1.0',review:0};
   if(opts['--video'])await checkVideo(opts['--video'],opts,result);
   if(opts['--subs'])await checkCaptions(opts['--subs'],opts,result);
   console.log(JSON.stringify(result,null,2));
